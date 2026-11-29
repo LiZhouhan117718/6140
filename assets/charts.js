@@ -166,86 +166,91 @@
      PETALS — 五维福祉
      --------------------------------------------------------- */
   var PETALS = [
-    { label: '防止伤害', en: 'Protection from harm', score: 4.6, mech: 'AI 置信度预警\n高风险审校上限' },
-    { label: '连接与社区', en: 'Connection & community', score: 4.2, mech: '无屏幕跨文化沙龙\n文化安全互助频道' },
-    { label: '工作与生活和谐', en: 'Work-life harmony', score: 3.8, mech: '异步审校\n可预测排班' },
-    { label: '被重视感', en: 'Mattering at work', score: 4.5, mech: 'KPI 重构\n审校者署名权' },
-    { label: '成长机会', en: 'Opportunity for growth', score: 3.9, mech: '人机互训\n双向师徒制' }
+    { label: '防止伤害', lines: ['防止伤害'], en: 'Protection from Harm', color: '#B0488C',
+      tags: ['置信度预警', '高风险上限'] },
+    { label: '连接与社区', lines: ['连接与社区'], en: 'Connection & Community', color: '#2E6BA8',
+      tags: ['无屏幕沙龙', '文化互助频道'] },
+    { label: '工作与生活和谐', lines: ['工作与生活', '和谐'], en: 'Work-Life Harmony', color: '#C0672C',
+      tags: ['异步审校', '可预测排班'] },
+    { label: '被重视感', lines: ['被重视感'], en: 'Mattering at Work', color: '#7A4E9E',
+      tags: ['KPI 重构', '审校者署名'] },
+    { label: '成长机会', lines: ['成长机会'], en: 'Opportunity for Growth', color: '#6E8B3D',
+      tags: ['人机互训', '双向师徒'] }
   ];
 
   function buildPetals() {
     var host = document.getElementById('petalChart');
     if (!host) return;
 
-    var W = 620, H = 466, cx = 310, cy = 240, maxLen = 156;
+    /* 版式参照 U.S. Surgeon General 五要素框架图：
+       五枚彩色花瓣自中央枢纽向外展开，每瓣两侧各挂一枚机制标签 */
+    var W = 780, H = 640, cx = 390, cy = 322, L = 238, PW = 62, R0 = 24, HUB = 50;
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img',
-      'aria-label': '五维员工福祉花瓣模型：五个维度与对应干预机制' }, host);
+      'aria-label': '五维员工福祉花瓣模型：五枚花瓣各配两项落地机制，中心为审校者之声与公平' }, host);
     svg.style.width = '100%'; svg.style.height = 'auto';
 
-    /* base guides */
-    el('circle', { cx: cx, cy: cy, r: maxLen, fill: 'none', stroke: '#EDE7DD', 'stroke-dasharray': '2 6' }, svg);
-    el('circle', { cx: cx, cy: cy, r: maxLen * 0.5, fill: 'none', stroke: '#F1ECE3', 'stroke-dasharray': '2 6' }, svg);
+    function petalPath() {
+      var len = L - R0, sh = len - PW, wIn = PW * 0.58;
+      return 'M' + (cx - wIn) + ' ' + (cy - R0) +
+        ' C' + (cx - PW) + ' ' + (cy - R0 - len * 0.20) + ' ' + (cx - PW) + ' ' + (cy - R0 - len * 0.48) + ' ' + (cx - PW) + ' ' + (cy - R0 - sh) +
+        ' A' + PW + ' ' + PW + ' 0 0 1 ' + (cx + PW) + ' ' + (cy - R0 - sh) +
+        ' C' + (cx + PW) + ' ' + (cy - R0 - len * 0.48) + ' ' + (cx + PW) + ' ' + (cy - R0 - len * 0.20) + ' ' + (cx + wIn) + ' ' + (cy - R0) +
+        ' Z';
+    }
 
-    var tip = document.createElement('div');
-    tip.className = 'tooltip';
-    host.appendChild(tip);
+    for (var i = 0; i < PETALS.length; i++) {
+      el('path', { d: petalPath(), fill: '#FDFBF7', stroke: PETALS[i].color, 'stroke-width': 4,
+        'stroke-linejoin': 'round', transform: 'rotate(' + (i * 72) + ' ' + cx + ' ' + cy + ')' }, svg);
+    }
 
+    /* ---- 花瓣内：维度名 + 英文名 ---- */
     PETALS.forEach(function (p, i) {
-      var ang = -90 + i * 72;
-      var len = (p.score / 5) * maxLen;
-      var w = 41;
-
-      var g = el('g', { transform: 'rotate(' + ang + ' ' + cx + ' ' + cy + ')' }, svg);
-      var r0 = 26;
-      var d = 'M' + cx + ' ' + (cy - r0) +
-        ' C' + (cx - w) + ' ' + (cy - len * 0.40) + ' ' + (cx - w * 0.60) + ' ' + (cy - len * 0.86) + ' ' + cx + ' ' + (cy - len) +
-        ' C' + (cx + w * 0.60) + ' ' + (cy - len * 0.86) + ' ' + (cx + w) + ' ' + (cy - len * 0.40) + ' ' + cx + ' ' + (cy - r0) + ' Z';
-      var fillA = (0.10 + p.score * 0.022).toFixed(3);
-      var petal = el('path', { d: d, fill: 'rgba(30,107,94,' + fillA + ')', stroke: '#1E6B5E',
-        'stroke-width': 1.3, 'stroke-opacity': '.5', style: 'cursor:default' }, g);
-      el('path', { d: d, fill: 'none', stroke: '#fff', 'stroke-opacity': '.0' }, g);
-
-      petal.addEventListener('mouseenter', function () {
-        petal.setAttribute('fill', 'rgba(176,118,58,.20)');
-        petal.setAttribute('stroke', '#B0763A');
-        var rect = host.getBoundingClientRect();
-        tip.innerHTML = '<b>' + p.label + ' · ' + p.score.toFixed(1) + ' / 5</b>' +
-          '<div style="margin-top:4px">' + p.mech.replace('\n', ' · ') + '</div>';
-        tip.classList.add('on');
-        tip.style.left = Math.min(Math.max((rect.width / 2) - 95, 4), Math.max(rect.width - 205, 4)) + 'px';
-        tip.style.top = '6px';
+      var rad = (-90 + i * 72) * Math.PI / 180;
+      var rr = R0 + (L - R0) * 0.50;
+      var nx = cx + Math.cos(rad) * rr, ny = cy + Math.sin(rad) * rr;
+      var base = ny - (p.lines.length - 1) * 8 - 5;
+      p.lines.forEach(function (ln, k) {
+        txt(svg, nx, base + k * 18, ln, 'petal-name', { 'text-anchor': 'middle',
+          'font-size': '14.2', 'font-weight': '600', style: 'fill:' + p.color });
       });
-      petal.addEventListener('mouseleave', function () {
-        petal.setAttribute('fill', 'rgba(30,107,94,' + fillA + ')');
-        petal.setAttribute('stroke', '#1E6B5E');
-        tip.classList.remove('on');
-      });
+      txt(svg, nx, base + p.lines.length * 17 + 2, p.en, 'petal-en',
+        { 'text-anchor': 'middle', 'font-size': '7.1', 'letter-spacing': '.03em',
+          style: 'fill:' + p.color + ';opacity:.7' });
+    });
 
-      /* labels */
-      var rad = ang * Math.PI / 180;
-      var cos = Math.cos(rad), sin = Math.sin(rad);
-      var lr = maxLen + 28;
-      var lx = cx + cos * lr;
-      var ly = cy + sin * lr;
-      var anchor = 'middle';
-      if (cos > 0.42) anchor = 'start';
-      if (cos < -0.42) anchor = 'end';
-      var dy = sin < -0.7 ? -14 : (sin > 0.7 ? 18 : 3);
-
-      txt(svg, lx, ly + dy, p.label, 'axis-label human', Object.assign({
-        'text-anchor': anchor, 'font-size': '13.4', 'font-weight': '600'
-      }, HALO));
-      p.mech.split('\n').forEach(function (line, k) {
-        txt(svg, lx, ly + dy + 17 + k * 13, line, 'tick-label', Object.assign({
-          'text-anchor': anchor, 'font-size': '10.2', 'letter-spacing': '.02em'
-        }, HALO));
+    /* ---- 机制标签：挂在花瓣外侧，左右各一枚 ---- */
+    PETALS.forEach(function (p, i) {
+      var a = (-90 + i * 72) * Math.PI / 180;
+      var ux = Math.cos(a), uy = Math.sin(a);
+      var px = -uy, py = ux;
+      var rT = L - 8;
+      p.tags.forEach(function (t, k) {
+        var hw = (t.length * 9.7 + 22) / 2;
+        var side = k === 0 ? -1 : 1;
+        var d0 = PW * 0.56 + 9 + hw;
+        var gx = cx + ux * rT + px * d0 * side;
+        var gy = cy + uy * rT + py * d0 * side;
+        var ax = cx + ux * (rT - 6) + px * PW * 0.52 * side;
+        var ay = cy + uy * (rT - 6) + py * PW * 0.52 * side;
+        el('line', { x1: ax, y1: ay, x2: gx, y2: gy, stroke: p.color,
+          'stroke-width': 1, 'stroke-opacity': '.3' }, svg);
+        el('rect', { x: gx - hw, y: gy - 11.5, width: hw * 2, height: 23,
+          rx: 11.5, fill: '#FFFDF9', stroke: p.color, 'stroke-width': 1, 'stroke-opacity': '.45' }, svg);
+        txt(svg, gx, gy + 3.4, t, 'petal-tag', { 'text-anchor': 'middle',
+          'font-size': '9.7', 'font-weight': '500', style: 'fill:' + p.color });
       });
     });
 
-    /* center */
-    el('circle', { cx: cx, cy: cy, r: 18, fill: '#0F3A34' }, svg);
-    txt(svg, cx, cy + 2.4, 'HUB', '', { 'text-anchor': 'middle', 'font-size': '6.6',
-      'letter-spacing': '.06em', 'font-weight': '600', style: 'fill:#E8F0EA' });
+    /* ---- 中心枢纽 ---- */
+    el('circle', { cx: cx, cy: cy, r: HUB + 6, fill: 'none', stroke: '#E2DACB',
+      'stroke-width': 1, 'stroke-dasharray': '1 5' }, svg);
+    el('circle', { cx: cx, cy: cy, r: HUB, fill: '#FFFDF9', stroke: '#D8D0C0', 'stroke-width': 1 }, svg);
+    txt(svg, cx, cy - 12, 'CENTERED ON', '', { 'text-anchor': 'middle', 'font-size': '6.6',
+      'letter-spacing': '.18em', style: 'fill:#8B948E' });
+    txt(svg, cx, cy + 6, '审校者之声', '', { 'text-anchor': 'middle', 'font-size': '12.8',
+      'font-weight': '600', style: 'fill:#0F3A34' });
+    txt(svg, cx, cy + 23, '与公平', '', { 'text-anchor': 'middle', 'font-size': '12.8',
+      'font-weight': '600', style: 'fill:#0F3A34' });
   }
 
   /* ---------------------------------------------------------

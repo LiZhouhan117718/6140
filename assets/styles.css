@@ -759,6 +759,7 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .hero, .section{ page-break-before:auto; }
   .pcard{ box-shadow:none; }
   .chart svg{ max-height:104mm; width:auto !important; margin:0 auto; }
+  #petalChart svg{ max-height:122mm; }
   .metric-print{ margin-top:10px; }
 
   /* keep the six-step workflow on one row: compress type instead of reflowing */
