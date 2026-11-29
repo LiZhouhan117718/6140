@@ -472,6 +472,20 @@ table.kpi .new{ color:var(--teal); font-weight:500; }
 .risk .h{ font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--clay); font-family:var(--serif-en); margin-bottom:8px; }
 .risk p{ font-size:13.4px; margin:0; color:var(--ink-2); }
 
+/* critical reflection */
+.crit{
+  border:1px solid var(--line); border-left:2px solid var(--clay);
+  background:#FBF7F2; padding:18px 22px 16px; margin:24px 0 0;
+}
+.crit .h{ font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--clay); font-family:var(--serif-en); margin-bottom:11px; }
+.crit ol{ margin:0; padding:0; list-style:none; counter-reset:cr; }
+.crit li{ position:relative; padding-left:30px; font-size:13.2px; line-height:1.78; color:var(--ink-2); margin-bottom:10px; }
+.crit li:last-child{ margin-bottom:0; }
+.crit li::before{
+  counter-increment:cr; content:"Q" counter(cr); position:absolute; left:0; top:2px;
+  font-family:var(--serif-en); font-size:10.4px; letter-spacing:.08em; color:var(--clay); opacity:.8;
+}
+
 /* ============================ AI declaration ============================ */
 .declare{ display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); background:#fff; }
 .declare > div{ padding:20px 22px; border-right:1px solid var(--line-2); border-bottom:1px solid var(--line-2); }
@@ -743,6 +757,8 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .doc dl{ grid-template-columns:1fr; gap:2px 0; }
   .doc dt{ padding-top:6px; }
   .doc dd{ font-size:12.8px; }
+  .crit{ padding:15px 16px 14px; }
+  .crit li{ font-size:12.7px; }
   .imp{ grid-template-columns:1fr; gap:10px; padding:18px 0; }
   .imp .lv{ display:flex; align-items:baseline; gap:10px; }
   .imp .lv span{ margin-top:0; }
@@ -786,8 +802,8 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .quote p{ font-size:12pt; }
   .figbox{ box-shadow:none; padding:10px; page-break-inside:avoid; }
   figure{ page-break-inside:avoid; margin:18px 0; }
-  .turn, .phase, .declare, .risk, .innov, .doc{ page-break-inside:avoid; }
-  .innov li{ font-size:9.4pt; }
+  .turn, .phase, .declare, .risk, .innov, .doc, .crit{ page-break-inside:avoid; }
+  .innov li, .crit li{ font-size:9.4pt; }
   .doc{ padding:11px 15px 10px; }
   .doc dd{ font-size:9.2pt; line-height:1.62; }
   .doc dt{ font-size:7.6pt; }
