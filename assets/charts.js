@@ -211,10 +211,10 @@
       var base = ny - (p.lines.length - 1) * 8 - 5;
       p.lines.forEach(function (ln, k) {
         txt(svg, nx, base + k * 18, ln, 'petal-name', { 'text-anchor': 'middle',
-          'font-size': '14.2', 'font-weight': '600', style: 'fill:' + p.color });
+          'font-size': '15', 'font-weight': '600', style: 'fill:' + p.color });
       });
       txt(svg, nx, base + p.lines.length * 17 + 2, p.en, 'petal-en',
-        { 'text-anchor': 'middle', 'font-size': '7.1', 'letter-spacing': '.03em',
+        { 'text-anchor': 'middle', 'font-size': '7.4', 'letter-spacing': '.03em',
           style: 'fill:' + p.color + ';opacity:.7' });
     });
 
@@ -225,7 +225,7 @@
       var px = -uy, py = ux;
       var rT = L - 8;
       p.tags.forEach(function (t, k) {
-        var hw = (t.length * 9.7 + 22) / 2;
+        var hw = (t.length * 10.6 + 24) / 2;
         var side = k === 0 ? -1 : 1;
         var d0 = PW * 0.56 + 9 + hw;
         var gx = cx + ux * rT + px * d0 * side;
@@ -237,7 +237,7 @@
         el('rect', { x: gx - hw, y: gy - 11.5, width: hw * 2, height: 23,
           rx: 11.5, fill: '#FFFDF9', stroke: p.color, 'stroke-width': 1, 'stroke-opacity': '.45' }, svg);
         txt(svg, gx, gy + 3.4, t, 'petal-tag', { 'text-anchor': 'middle',
-          'font-size': '9.7', 'font-weight': '500', style: 'fill:' + p.color });
+          'font-size': '10.6', 'font-weight': '500', style: 'fill:' + p.color });
       });
     });
 
@@ -247,9 +247,9 @@
     el('circle', { cx: cx, cy: cy, r: HUB, fill: '#FFFDF9', stroke: '#D8D0C0', 'stroke-width': 1 }, svg);
     txt(svg, cx, cy - 12, 'CENTERED ON', '', { 'text-anchor': 'middle', 'font-size': '6.6',
       'letter-spacing': '.18em', style: 'fill:#8B948E' });
-    txt(svg, cx, cy + 6, '审校者之声', '', { 'text-anchor': 'middle', 'font-size': '12.8',
+    txt(svg, cx, cy + 6, '审校者之声', '', { 'text-anchor': 'middle', 'font-size': '13.4',
       'font-weight': '600', style: 'fill:#0F3A34' });
-    txt(svg, cx, cy + 23, '与公平', '', { 'text-anchor': 'middle', 'font-size': '12.8',
+    txt(svg, cx, cy + 23, '与公平', '', { 'text-anchor': 'middle', 'font-size': '13.4',
       'font-weight': '600', style: 'fill:#0F3A34' });
   }
 
