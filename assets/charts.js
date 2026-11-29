@@ -371,10 +371,11 @@
     scrollSpy();
     reveal();
 
-    var btn = document.getElementById('printBtn');
-    if (btn) btn.addEventListener('click', function () {
-      Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (i) { i.classList.add('in'); });
-      setTimeout(function () { window.print(); }, 150);
+    Array.prototype.forEach.call(document.querySelectorAll('.print-act'), function (btn) {
+      btn.addEventListener('click', function () {
+        Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (i) { i.classList.add('in'); });
+        setTimeout(function () { window.print(); }, 150);
+      });
     });
   }
 
