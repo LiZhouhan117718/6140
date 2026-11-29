@@ -518,6 +518,9 @@ table.cases .cn{ display:block; font-family:var(--serif-en); font-size:9.4px; le
 table.cases .cname{ display:block; font-family:var(--serif-cn); font-size:14px; font-weight:600; color:var(--ink);
   line-height:1.55; margin:6px 0 5px; letter-spacing:.01em; text-wrap:balance; }
 table.cases .cmeta{ display:block; font-size:10.6px; color:var(--ink-3); letter-spacing:.04em; }
+table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-height:1.5; letter-spacing:.1em;
+  color:var(--teal); border:1px solid rgba(30,107,94,.3); border-radius:2px;
+  padding:0 4px; margin-right:6px; vertical-align:1px; }
 
 .counter{
   margin:24px 0 0; border:1px solid var(--line); border-left:2px solid var(--amber);
@@ -714,6 +717,7 @@ table.cases .cmeta{ display:block; font-size:10.6px; color:var(--ink-3); letter-
   table.cases .cn{ font-size:6pt; }
   table.cases .cname{ font-size:8.6pt; margin:3px 0 3px; }
   table.cases .cmeta{ font-size:6.2pt; }
+  table.cases .ct{ font-size:5.6pt; padding:0 3px; margin-right:4px; }
   .counter{ page-break-inside:avoid; padding:11px 13px; margin-top:14px; }
   .counter .h{ font-size:6.4pt; margin-bottom:5px; }
   .counter p{ font-size:7.6pt; line-height:1.6; }
