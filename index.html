@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" class="no-js">
+<head>
+<script>document.documentElement.className='js';</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在机器翻译之后 · 李周函个人作品集 | INT6140 ePortfolio</title>
+<meta name="description" content="聚焦一项前沿科技——大语言模型驱动的生成式翻译（LLM-based generative translation），剖析其对跨国品牌本地化工作流程、技能图谱与员工福祉的重塑。李周函 · 香港教育大学 INT6140 个人作品集。">
+<meta name="author" content="李周函 Li Zhouhan">
+<meta property="og:title" content="在机器翻译之后 · 做一个文化的把关人">
+<meta property="og:description" content="INT6140 个人作品集：LLM 生成式翻译如何重塑品牌本地化的流程、技能与福祉。">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ===================== TOP BAR ===================== -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <span class="mono-mark">LZH</span>
+      <span class="txt"><b>李周函</b> · INT6140</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="章节导航">
+      <a href="#m1"><span class="num">01</span>职业画像</a>
+      <a href="#m2"><span class="num">02</span>技术剖析</a>
+      <a href="#m3"><span class="num">03</span>福祉设计</a>
+      <a href="#m4"><span class="num">04</span>反思与路线</a>
+      <a href="#m5"><span class="num">05</span>AI 声明</a>
+      <a href="#m6"><span class="num">06</span>参考文献</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<a id="top"></a>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Technology Focus · LLM 生成式翻译</div>
+      <h1>在机器翻译之后，<br>做一个文化的把关人
+        <span class="thin">以大语言模型为引擎的生成式翻译，<br>把本地化改成了“约束生成”——<br>而人，应该站在哪一段链条上？</span>
+      </h1>
+      <p class="lede">这份作品集只讨论<strong>一项技术</strong>：大语言模型驱动的生成式翻译。它没有发明新的语言，只是把“翻译”从寻找唯一最优解，改成给出一组可选表达——选择的权力因此回到人手里。以下四章要回答的，就是这个权力该落在链条的哪一段，以及它会把本地化部门里的人带向哪里。</p>
+      <div class="meta-row">
+        <span class="chip">课程 <b>INT6140</b></span>
+        <span class="chip">本科 <b>英语 · 西安外事学院</b></span>
+        <span class="chip">硕士 <b>港教大 · 新兴科技赋能的未来人力</b></span>
+      </div>
+    </div>
+
+    <aside class="pcard" aria-label="个人名片">
+      <div class="role">Profile / 个人名片</div>
+      <div class="name">李周函<span>Li Zhouhan</span></div>
+      <dl>
+        <dt>身份</dt><dd>港教大 文学硕士在读 · 2027 届</dd>
+        <dt>背景</dt><dd>英语语言文学 · 西安</dd>
+        <dt>关注</dt><dd>跨文化语用 · 本地化 · 人机协作</dd>
+        <dt>目标</dt><dd>跨境内容与品牌运营</dd>
+        <dt>联系</dt><dd><a href="mailto:18066669600@189.cn">18066669600@189.cn</a></dd>
+      </dl>
+      <div class="en-line">“I turn cultural nuance into brand trust —<br>and I can show you how.”</div>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="metrics">
+      <div>
+        <div class="n">1.7<small>亿</small></div>
+        <div class="t">2030 年前全球将新增的岗位数，同期 9,200 万岗位被淘汰，净增 7,800 万</div>
+        <div class="s">World Economic Forum, 2025</div>
+      </div>
+      <div>
+        <div class="n">84<small>%</small></div>
+        <div class="t">受访者表示，工作场所条件至少导致过一次心理健康挑战</div>
+        <div class="s">MindShare Partners, 2021</div>
+      </div>
+      <div>
+        <div class="n">5<small>维</small></div>
+        <div class="t">福祉干预框架 × 4 象限文化诊断，构成第三章的设计骨架</div>
+        <div class="s">U.S. Surgeon General Framework</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 01 ===================== -->
+<section class="section" id="m1">
+  <div class="wrap">
+    <div class="shead">
+      <div class="idx">01</div>
+      <h2 class="st">个人职业画像与未来工作哲学
+        <span class="en">Personal Profiling &amp; Future-Ready Philosophy</span>
+      </h2>
+    </div>
+
+    <div class="two-col">
+      <div class="prose">
+        <p class="lead countable">我本科读英语，现在读「新兴科技赋能的未来人力」——正好站在被这项技术重塑的那一侧。在与海外业务有关的实习里，我反复看到同一件事：机器译出的英文每一句都合规，整篇却缺少分寸——过于直白、急于推销，或在该留白处把话说满。当时我称它“文案适配”；读完 Lecture 4 才知道，这就是本地化。</p>
+        <p class="countable">所以我把自己定义为 Lecture 4 所说的“复合技能者”：以人性化技能为基石，用数字化技能解决复杂的人类沟通问题<span class="ref-mark">[2]</span>。语言是入口，共情是方法，AI 是杠杆。未来两年，我想把品牌的“语调”从模糊的审美判断，变成可复用、可审计、可交接的资产——这也是我读这个硕士的理由：补上“可被验证”的那一半。</p>
+        <p class="countable">还要说明研究边界：我关心的不是“AI 会不会翻译”，而是“当翻译变成一次生成，谁来决定哪一版可以发出去”。因此我只分析一项技术、一个部门、一条工作流，不铺开整个 AI 产业。</p>
+      </div>
+
+      <div>
+        <blockquote class="quote">
+          <p>AI 决定译文<strong>对不对</strong>；<br>人决定译文<strong>妥不妥</strong>、<br>能不能打动当地用户。</p>
+          <cite>My working philosophy</cite>
+        </blockquote>
+        <p style="font-size:13.4px;color:var(--ink-2);margin:0 0 10px;">我给自己设定的三层能力结构：</p>
+        <div class="tags">
+          <span class="tag">跨文化语用判断</span>
+          <span class="tag">品牌语调把控</span>
+          <span class="tag">内容策略</span>
+          <span class="tag amber">提示工程</span>
+          <span class="tag amber">术语与 CAT 工具链</span>
+          <span class="tag amber">数据与效果度量</span>
+        </div>
+        <div class="note"><b>为什么不是“翻译专业”？</b>因为我想争取的不是“把中文变成英文”的位置，而是“决定这段内容在这个市场该不该这样说”的位置。前者在被自动化，后者在被争夺。</div>
+      </div>
+    </div>
+
+    <div class="evidence">
+      <div class="ev-head">
+        <span class="lb">Evidence · 经历与能力证据</span>
+        <span class="rt">2025–2026　四段实践，各自支撑本作品集的一个论点</span>
+      </div>
+      <div class="ev-grid">
+        <div class="ev">
+          <div class="ev-when">2025.09 – 11</div>
+          <div class="ev-what">国际商务助理</div>
+          <div class="ev-org">陕西远征投资集团有限公司</div>
+          <div class="ev-why">看清“合规”与“得体”之间的落差</div>
+          <span class="ev-tag">跨文化沟通</span>
+        </div>
+        <div class="ev">
+          <div class="ev-when">2025.07 – 08</div>
+          <div class="ev-what">市场部实习生</div>
+          <div class="ev-org">中国电信 · 西安高新区分公司</div>
+          <div class="ev-why">同一句卖点，要按渠道与人群重写</div>
+          <span class="ev-tag">内容策略</span>
+        </div>
+        <div class="ev">
+          <div class="ev-when">2025.10 – 2026.01</div>
+          <div class="ev-what">基层服务助理</div>
+          <div class="ev-org">广运潭西路社区</div>
+          <div class="ev-why">调解与帮扶：让人把话说完</div>
+          <span class="ev-tag">共情与调解</span>
+        </div>
+        <div class="ev">
+          <div class="ev-when">2025.06 – 2026.07</div>
+          <div class="ev-what">教学助理</div>
+          <div class="ev-org">西安建筑科技大学 · 公共管理学院</div>
+          <div class="ev-why">教学数据与档案的结构化</div>
+          <span class="ev-tag">数据与结构化</span>
+        </div>
+      </div>
+      <div class="ev-foot">荣誉：西安外事学院优秀团干部（2024.05）　·　语言：中文（母语）· 英语（英语专业本科 · 跨文化商务沟通）　·　完整简历备索</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 ===================== -->
+<section class="section" id="m2">
+  <div class="wrap">
+    <div class="shead">
+      <div class="idx">02</div>
+      <h2 class="st">前沿科技深度剖析与工作重塑
+        <span class="en">Deep-Dive: Emerging Tech &amp; Future Work Transformation</span>
+      </h2>
+    </div>
+
+    <div class="techcard">
+      <div class="tc-head">
+        <span class="lb">Technology Focus · 本作品集聚焦的单一技术</span>
+        <span class="rt">一项技术 · 一个行业 · 一条工作流</span>
+      </div>
+      <div class="tc-grid">
+        <div><div class="k">技术名称</div><div class="v">生成式翻译<em>LLM-based Generative Translation</em></div></div>
+        <div><div class="k">技术类别</div><div class="v">生成式 AI · 自然语言处理<em>以大语言模型为翻译引擎</em></div></div>
+        <div><div class="k">核心机制</div><div class="v">指令化生成<br>文档级上下文<br>术语与风格约束<em>输出为多版本可选解</em></div></div>
+        <div><div class="k">分析对象</div><div class="v">跨国品牌的本地化部门<em>Localization / Transcreation</em></div></div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h3>2.1　技术界定：一项技术，而不是一个技术栈</h3>
+      <p class="countable">生成式翻译与上一代神经机器翻译（NMT）的差别不在“更准”，而在生成方式：NMT 为每个语对训练专用模型、逐句输出唯一译文；生成式翻译把翻译当成一次<strong>带约束的写作</strong>——提示词写明受众、语气与禁忌，术语表与风格指南做硬约束，模型在整篇上下文中一次成文。代价是幻觉、术语漂移与<strong>过度归化</strong>：文化痕迹被抹得太干净，读起来顺，却不再像“那个地方说的话”。</p>
+    </div>
+
+    <figure class="reveal">
+      <div class="figbox">
+        <div class="gens">
+          <div class="gen">
+            <div class="g-era">约 1960s – 2000s</div>
+            <div class="g-name">规则式 RBMT</div>
+            <div class="g-mech">人工撰写语法规则与双语词典，逐句做结构转换与词形替换。</div>
+            <div class="g-div">人写规则 · 机器执行</div>
+          </div>
+          <div class="gen">
+            <div class="g-era">约 2000s – 2015</div>
+            <div class="g-name">统计式 SMT</div>
+            <div class="g-mech">用海量双语语料统计对齐概率，按短语拼接出最可能的译文。</div>
+            <div class="g-div">人供语料 · 机器选概率</div>
+          </div>
+          <div class="gen">
+            <div class="g-era">约 2016 – 2021</div>
+            <div class="g-name">神经式 NMT</div>
+            <div class="g-mech">端到端神经网络整句编码解码，流畅度跃升，但仍是句级唯一解。</div>
+            <div class="g-div">人训模型 · 机器出唯一解</div>
+          </div>
+          <div class="gen now">
+            <div class="g-era">2022 – 至今</div>
+            <div class="g-name">生成式翻译 LLM</div>
+            <div class="g-mech">指令与上下文约束下整篇生成，同一段文字可产出多种可选版本。</div>
+            <div class="g-div">人定标准 · 机器给选项 · 人做取舍</div>
+          </div>
+        </div>
+      </div>
+      <figcaption><span class="fno">图 1</span><span>机器翻译的四代演进。前三代升级的是<strong>引擎效率</strong>，第四代改变的是<strong>“谁定义译文合格”</strong>：输出从唯一解变成可选解，判断权回到人手里。四代划分据通行技术史整理，年代为大致范围；分析框架参照 Lecture 4 关于技术—劳动互动的论述。</span></figcaption>
+    </figure>
+
+    <div class="prose">
+      <h3>2.2　工作流程：从“流水线”到“监督链”</h3>
+      <p class="countable">传统本地化是一条按字计酬的流水线：接单、术语比对、人工翻译、双语审校、排版、语言测试。AI 介入后流程并未消失，而是折叠成一条监督链：模型承担初稿与多语生成，人退到两端——一端决定“让模型做什么”，一端判断“它做得对不对、能不能用”。</p>
+    </div>
+
+    <figure class="reveal">
+      <div class="figbox">
+        <div class="flow">
+          <div class="flow-row">
+            <div class="flow-label"><span class="dot"></span>传统流程 · Linear pipeline（以字计酬）</div>
+            <div class="steps">
+              <div class="step"><div class="k">STEP 01</div><div class="v">接单与派稿</div><div class="r">PM 分配，按语对与字数报价</div></div>
+              <div class="step"><div class="k">STEP 02</div><div class="v">术语库比对</div><div class="r">人工查证品牌词表</div></div>
+              <div class="step human"><div class="k">STEP 03</div><div class="v">人工翻译</div><div class="r">译员逐句产出，核心产能</div></div>
+              <div class="step human"><div class="k">STEP 04</div><div class="v">双语审校</div><div class="r">资深译审抽检、改稿</div></div>
+              <div class="step"><div class="k">STEP 05</div><div class="v">排版与格式化</div><div class="r">版式、标点与本地惯例</div></div>
+              <div class="step"><div class="k">STEP 06</div><div class="v">语言测试与交付</div><div class="r">LQA 抽样，回传客户</div></div>
+            </div>
+          </div>
+
+          <div class="flow-divider"></div>
+
+          <div class="flow-row ai">
+            <div class="flow-label"><span class="dot"></span>AI 时代流程 · Supervisory chain（以风险与效果计酬）</div>
+            <div class="steps">
+              <div class="step human"><div class="k">STEP 01</div><div class="v">内容解析与提示编排</div><div class="r">定义受众、语气、禁忌清单</div></div>
+              <div class="step machine"><div class="k">STEP 02</div><div class="v">模型整篇生成</div><div class="r">LLM 在文档上下文内一次成文</div></div>
+              <div class="step machine"><div class="k">STEP 03</div><div class="v">术语与风格校验</div><div class="r">术语表、风格指南硬约束</div></div>
+              <div class="step human"><div class="k">STEP 04</div><div class="v">置信度与文化风险评估</div><div class="r">低置信段落强制转人工</div></div>
+              <div class="step human"><div class="k">STEP 05</div><div class="v">专家文化审校</div><div class="r">语用、幽默、宗教与性别呈现</div></div>
+              <div class="step machine"><div class="k">STEP 06</div><div class="v">发布与数据回流</div><div class="r">互动率、投诉率反哺术语库</div></div>
+            </div>
+          </div>
+
+          <div class="loopback">
+            <div class="line"></div>
+            <div class="arrow-l"></div>
+            <div class="arrow-r"></div>
+            <div class="txt">反馈回流：效果数据与母语用户反馈 → 下一轮提示词与术语资产</div>
+          </div>
+
+          <div class="legend-inline">
+            <span class="l1"><i></i>机器主导（高吞吐、可批量）</span>
+            <span class="l2"><i></i>人类主导（判断、授权、担责）</span>
+          </div>
+        </div>
+      </div>
+      <figcaption><span class="fno">图 2</span><span>传统本地化流水线与 AI 时代监督链的对比。关键变化不在步骤数量，而在<strong>人类节点的位置</strong>：由中段执行迁移至两端定义与把关。作者自绘，参考课程 Lecture 4 关于“岗位转向模型设计、监督与验证”的论述<span class="ref-mark">[2]</span>。</span></figcaption>
+    </figure>
+
+    <div class="prose">
+      <p class="countable">世界经济论坛预测，到 2030 年全球将新增 1.7 亿个岗位、淘汰 9,200 万个，净增 7,800 万<span class="ref-mark">[1]</span>。意义不在总量而在结构：被淘汰的是<strong>任务</strong>，被创造的是<strong>判断</strong>。落到本地化行业，纯翻译岗位收缩，而“AI 质量评估师”“术语与提示资产管理员”“文化风险审查员”同时出现——都要同时读懂模型与人。</p>
+
+      <h3>2.3　技能图谱：内层不可替代，外层可以培训</h3>
+      <p class="countable">Lecture 4 用“数字化技能／人性化技能”替换了过时的“硬技能／软技能”二分：前者回答“如何做”，后者回答“为什么做、为谁做”<span class="ref-mark">[2]</span>。落到本地化岗位，技能图谱分两层：外层是提示工程、术语库与 CAT 工具链、模型输出评估、数据素养；内层是跨文化语用判断、品牌语调把控、伦理敏感度，以及对“不可译”的诚实。外层可培训、终将被工具吸收；内层只能被经历、被信任。所谓复合技能者，是用人性化技能为数字化技能<strong>设定方向</strong>。</p>
+    </div>
+
+    <figure class="reveal">
+      <div class="figbox">
+        <div class="toggle-set" role="group" aria-label="雷达图数据切换">
+          <button type="button" data-radar="both" aria-pressed="true">两者对照</button>
+          <button type="button" data-radar="now" aria-pressed="false">仅现状</button>
+          <button type="button" data-radar="target" aria-pressed="false">仅目标</button>
+        </div>
+        <div class="chart" id="radarChart" style="position:relative;"></div>
+        <div class="chart-legend">
+          <span><span class="sw" style="border-color:#9DB9AC;border-top-style:dashed;"></span>现状（2026.11 自评）</span>
+          <span><span class="sw" style="border-color:#1E6B5E;"></span>目标（2027.11）</span>
+          <span><span class="sw" style="border-color:rgba(30,107,94,.25);border-top-width:10px;"></span>人性化内核</span>
+        </div>
+      </div>
+      <figcaption><span class="fno">图 3</span><span>本地化岗位技能雷达（1–5 分自评）。中心阴影区为“人性化内核”，外环为可培训的“数字化外环”。六轴设计参照 Lecture 4 的新兴技能清单；评分依据是本学期三次 AI 辅助内容实操、实习期间的渠道物料改稿经验与课程互评反馈，非标准化测量。</span></figcaption>
+    </figure>
+
+    <div class="prose">
+      <h3>2.4　全球化与人口结构：难度不来自语言，而来自目的地</h3>
+      <p class="countable">镜头拉远，本地化真正的难度来自文化而非语法。中东市场对宗教意象与性别呈现的禁忌，东南亚社媒里高度在地化的俚语与自嘲，日本商务语境中敬语层级与“拒绝”的委婉——机器译文往往“语法正确、语用失准”。模型能学会词，学不会“什么时候不该说这句话”。</p>
+      <p class="countable">人口结构放大了这种稀缺。主要生产国劳动力收缩，企业不得不以自动化维持产出、以出海寻找增量<span class="ref-mark">[3]</span>；老龄化又让资深审校集中退休，隐性知识断层——那些“这个梗在当地会冒犯人”的判断，往往从未写进术语库。Z 世代会用 AI 却缺少文化积累，资深员工有判断却戒备工具（Lecture 8 即以华为“狼性文化”遇年轻一代不认同为例<span class="ref-mark">[4]</span>），这层张力正是团队最需设计、也最易被忽略处。</p>
+
+      <h3>2.5　案例：五个真实事件，五种影响路径</h3>
+      <p class="countable">只讲一个案例，容易得出片面的结论。下面五个事件分别发生在出版、平台内容、跨境电商、组织叙事与法律问责五个语境，时间集中在 2024–2025 年。它们共同说明：同一项技术落在链条的不同位置，结果可以是替代，可以是普惠，也可以是一场品牌危机。</p>
+    </div>
+
+    <div class="cases-wrap">
+      <table class="cases">
+        <thead>
+          <tr><th style="width:24%">事件 · 时间</th><th style="width:40%">机制：技术做了什么</th><th>影响：落在谁身上</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="case">
+              <span class="cn">CASE 01</span>
+              <span class="cname">亚马逊 Kindle Translate</span>
+              <span class="cmeta">出版 · 2025.11（beta）</span>
+            </td>
+            <td>面向 KDP 自助出版作者免费开放（首批英西、德英），宣称“几天内产出可出版译稿”，并配 AI 自动质检；Audible 同步推出有声书自动翻译<span class="ref-mark">[10]</span>。</td>
+            <td>欧洲译者与作者协会（CEATL／EWC，代表 91 个协会、约 26 万人）发表联合声明：“书不可能一键译成”，并指模型未经授权使用版权文本训练。此前荷兰出版社 Veen Bosch &amp; Keuning 宣布用 AI 译书，已引发译者抗议。</td>
+          </tr>
+          <tr>
+            <td class="case">
+              <span class="cn">CASE 02</span>
+              <span class="cname">WEBTOON Translate 关停</span>
+              <span class="cmeta">Naver · 平台内容 · 2025.11.26</span>
+            </td>
+            <td>运营近十年、支持约 30 种语言的粉丝众包翻译平台停止服务；官方称“运营不可持续”，全部译稿数据永久删除、不予归档<span class="ref-mark">[11]</span>。</td>
+            <td>曾借此成为官方译者的众包译者同时失去作品与入门通道。平台体面退出，成本却被转移给最没有议价权的一方——这是“用完即弃”最直白的一次。</td>
+          </tr>
+          <tr>
+            <td class="case">
+              <span class="cn">CASE 03</span>
+              <span class="cname">阿里国际 Marco 翻译大模型</span>
+              <span class="cmeta">跨境电商 · 2024.10 上线</span>
+            </td>
+            <td>商用翻译大模型，2025 年 7 月日均调用破 10 亿次（2023 年为 100 万次）；WMT 2025 六项语向第一；配套 TransBench 评测首次把幻觉率与文化禁忌列为指标<span class="ref-mark">[12]</span>。</td>
+            <td>国际站披露 AI 渗透率超 70%、覆盖百万商家，“不会英语也能做外贸”成为卖点<span class="ref-mark">[12]</span>。门槛下降的真实受益者，是原本请不起译员的中小卖家——普惠确实发生了，只是发生在这里。</td>
+          </tr>
+          <tr>
+            <td class="case">
+              <span class="cn">CASE 04</span>
+              <span class="cname">多邻国与 Klarna 的改口</span>
+              <span class="cmeta">组织叙事 · 2025</span>
+            </td>
+            <td>多邻国宣布“AI 优先”、逐步停用“可被替代”的合同工；Klarna 以 AI 客服替代人工坐席<span class="ref-mark">[9]</span>。</td>
+            <td>前者引发“AI first means people last”抵制，用户打一星、威胁退订，一个月内 CEO 冯·安改口；后者承认 AI 客服“质量欠佳”，重启人工招聘。技术边界之外还有信任边界。</td>
+          </tr>
+          <tr>
+            <td class="case">
+              <span class="cn">CASE 05</span>
+              <span class="cname">Moffatt v. Air Canada</span>
+              <span class="cmeta">法律问责 · 2024.02.14</span>
+            </td>
+            <td>航司网站聊天机器人给出与官方政策相反的退费说明；公司抗辩“聊天机器人是独立法律实体，应自负其责”<span class="ref-mark">[15]</span>。</td>
+            <td>卑诗省民事审裁处驳回该抗辩，判其承担过失性虚假陈述责任，赔偿 812.02 加元。判决确立的常识是：责任不能外包给模型，也不能外包给“自动化”。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <p class="countable">把五件事并排看，会出现一条反直觉的规律：技术最先改变的不是生产率，而是<strong>谁承担后果</strong>。亚马逊把“出版级译稿”的成本压到零，却把版权与质量风险留给作者与译者；Naver 把十年众包劳动一笔删除，成本落到最没有议价权的人身上；阿里国际站把门槛降到零，受益者则是原本进不了外贸的中小卖家。同一种能力，在不同的产权与合同安排下，可以同时是剥削工具和普惠工具——决定的不是模型，是制度。</p>
+    </div>
+
+    <div class="counter">
+      <div class="h">Counter-evidence · 一条不利于我论点的证据</div>
+      <p>2024 年初一项针对 425 名职业译员的匿名调查显示：只有 <b>29.4%</b> 把生成式 AI 纳入工作流，其中仅 <b>28.8%</b> 的使用时长超过一半；最常见用途是查语境义、改写与压缩，而不是整篇替代；且只有少数人向客户披露<span class="ref-mark">[16]</span>。也就是说，“替代”目前更像叙事，而非既成事实。我把这条证据放进来，是因为它恰恰指出危险所在：<em>叙事会先于事实改变预算、招聘与报价</em>——等统计追上叙事时，议价空间已经没有了。</p>
+    </div>
+
+    <div class="prose">
+      <h3>2.6　对人，与社会：三层影响，三种速度</h3>
+      <p class="countable">把案例收拢，影响不是一条“替代—失业”的直线，而是沿个人、组织、社会三层同时发生，速度却完全不同：个人最先感到疼，组织最晚承认，社会最慢显影。</p>
+      <p class="countable">① <strong>个人：价格锚点消失，身份被重写。</strong>按字计酬的前提是“字”稀缺；当模型几秒给出初稿，客户付费的对象就从字数变成判断力，译员被推向两端——一端是低价的机器翻译后编辑，一端是高价的专家审校，中间层被抽空。身份也随之改写：过去回答“我译了什么”，现在要回答“我拦下了什么”。代价是 Lecture 7 所说的那种消耗：为一段自己没写过的文字负全责，却仍要在更短的周期里交付——责任上升，权限没有同步上升<span class="ref-mark">[5]</span>。</p>
+      <p class="countable">② <strong>组织：责任变重，知识变成资产。</strong>加航判例的意义不在 812 加元，而在它确立了“组织不能以模型为由免责”。这看似加重负担，实则给了审校者新的谈判筹码：既然责任在企业，企业就必须为判断留出时间与权限。另一件悄悄发生的事是资产化——术语库、风格指南、提示模板第一次成为可折旧、可审计、可交接的资产；风险是资产化滑向锁定：知识一旦托管在平台，部门的记忆就随平台一起迁移。</p>
+      <p class="countable">③ <strong>社会：语言的贫富分化。</strong>这是我最不愿简化的一层。斯坦福的研究显示，主流模型处理斯瓦希里语、菲律宾语等低资源语言时，准确率比英语低 30%–50%，并更易复刻刻板印象<span class="ref-mark">[13]</span>。更硬的证据来自维基百科：夏威夷语版本的某些页面，约 35% 的词语连母语者也无法理解；这些低质文本又进入下一轮训练语料，形成“误译—学习—再误译”的循环；亚马逊上已出现 AI 生成的因纽特语、克里语入门书，被语言学家直接称为欺诈<span class="ref-mark">[14]</span>。而 UNESCO 的估计是每两周有一种语言消失。结论并不好听：这项技术并没有让语言更平等，它只是让“已被数字化的语言”变得更便宜。</p>
+    </div>
+
+    <figure class="reveal">
+      <div class="figbox">
+        <div class="impact">
+          <div class="imp l1">
+            <div class="lv"><b>个人</b><span>Individual</span><i></i></div>
+            <div class="body">
+              <p class="ttl">价格锚点从“字数”移到“判断”</p>
+              <p class="dsc">按字计酬 → 按风险计酬；责任上升，权限未同步。中间层被抽空，身份从译者变为把关人。</p>
+            </div>
+            <div class="num"><span class="v">29.4<small>%</small></span><span class="c">职业译员已将生成式 AI 纳入工作流（425 人调查，2024）</span></div>
+          </div>
+          <div class="imp l2">
+            <div class="lv"><b>组织</b><span>Organization</span><i></i></div>
+            <div class="body">
+              <p class="ttl">责任无法外包，知识开始沉淀为资产</p>
+              <p class="dsc">“模型说的”不构成免责；术语库与提示模板成为可审计资产，也可能成为平台锁定。</p>
+            </div>
+            <div class="num"><span class="v">812<small>加元</small></span><span class="c">加航因聊天机器人误导被判赔（2024 BCCRT 149）</span></div>
+          </div>
+          <div class="imp l3">
+            <div class="lv"><b>社会</b><span>Society</span><i></i></div>
+            <div class="body">
+              <p class="ttl">高资源语言更便宜，低资源语言更嘈杂</p>
+              <p class="dsc">低质机翻进入训练语料，形成“误译—学习—再误译”循环；语言多样性进一步收缩。</p>
+            </div>
+            <div class="num"><span class="v">30–50<small>%</small></span><span class="c">低资源语言相对英语的准确率落差（斯坦福研究）</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption><span class="fno">图 6</span><span>技术影响的三层传导与三种速度。左侧色条长度表示受影响人群的范围，右侧数字各取自本章一个独立案例，用以说明“同一项技术在越外层越不可见、但越难逆转”。数据来源见参考文献 [13][15][16]。</span></figcaption>
+    </figure>
+
+    <div class="prose">
+      <p class="countable">但另一面也要写。同一套能力正在做相反的事：中国网络文学借助大模型在 2023 年做到海外市场 30 亿元规模<span class="ref-mark">[13]</span>；苗语、夏威夷语等语言的教材与语音合成尝试开始出现，澜湄跨境语言模型入选 UNESCO 2025 年“数字环境下保护与促进文化表现形式多样性”示范案例。所以真正的问题不是“技术好不好”，而是“谁出钱、谁参与、谁被咨询”。</p>
+      <p class="countable">据此，我把“社会责任”从一句态度落成三条可检验的要求：一是<strong>留痕与标识</strong>，读者有权知道自己在读人译还是机译；二是<strong>社区参与</strong>，低资源语言项目必须由母语社区共同定义“译得对不对”，而不是由外部代译；三是<strong>退出可携带</strong>，平台关停时众包译者的数据必须可导出——Naver 的删除是最低成本的一课。三条都不需要新技术，只需要有人愿意把它写进合同。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 ===================== -->
+<section class="section" id="m3">
+  <div class="wrap">
+    <div class="shead">
+      <div class="idx">03</div>
+      <h2 class="st">未来工作场所与员工福祉创新设计
+        <span class="en">Workplace Environment &amp; Workforce Well-being Design</span>
+      </h2>
+    </div>
+
+    <div class="prose">
+      <p class="countable">上面五个案例说明，伤害往往不是来自技术本身，而是来自“你随时可以被替代”这句潜台词。技术解放了译员的重复劳动，也推进了另一种疲惫：审校 AI 输出比从零翻译更耗神——你要对一段自己没写过的文字负全责，还要在按件计酬的节奏里追赶缩短的周期。Lecture 7 引用的调查显示，84% 的受访者表示工作场所条件至少导致过一次心理健康挑战<span class="ref-mark">[5]</span>。痛点因而具体：判断疲劳、责任与权限不匹配、意义感流失。</p>
+      <p class="countable">上一章的三层影响，在这里必须收窄成可操作的东西：方案不试图改变技术走向，只改变组织内部的规则与空间，让“判断”这件事有位置、有时间、有人负责。</p>
+      <p class="countable">据此我设计了 <strong>Human-AI Harmony Hub（人机和谐协同中心）</strong>：以美国卫生总署的五维福祉框架为骨架，每一维对应一项可落地的机制，而非一句口号。</p>
+    </div>
+
+    <figure class="reveal">
+      <div class="figbox">
+        <div class="chart" id="petalChart" style="position:relative;"></div>
+        <div class="chart-legend"><span>花瓣长度＝该维度在方案中的设计覆盖度（1–5 自评），非员工满意度测量</span></div>
+      </div>
+      <figcaption><span class="fno">图 4</span><span>五维福祉花瓣模型：外圈为总署框架的五个核心要素，花瓣内标注本方案对应的干预机制。框架源自 U.S. Surgeon General’s Framework for Workplace Mental Health &amp; Well-Being（经 Lecture 7 讲授）<span class="ref-mark">[5]</span>。</span></figcaption>
+    </figure>
+
+    <div class="prose">
+      <p class="countable">① <strong>防止伤害</strong>——“AI 置信度预警系统”：模型对文化禁忌、宗教符号或品牌语调的置信度低于阈值时，强制暂停并转人工，该条目不纳入个人产出考核；同时设“高风险文本审校上限”，拒绝以效率之名行压榨。这是把“不伤害”变成会拦人的产品逻辑。</p>
+      <p class="countable">② <strong>连接与社区</strong>——物理上设“无屏幕跨文化沙龙区”，依 Lecture 7 的视觉、空间、氛围三要素：自然采光、吸音材料、可移动家具；虚拟上设“文化安全互助频道”，让员工在无责环境里问“这个梗在墨西哥会不会冒犯人”。原型是我在社区参与的一次调解：让双方松口的不是条款，是有人愿意先把话听完。</p>
+      <p class="countable">③ <strong>工作与生活和谐</strong>——审校任务异步化、排班可预测，尊重跨时区协作中的“离线权”，把“随时响应”从美德降级为异常。</p>
+      <p class="countable">④ <strong>被重视感</strong>——KPI 从“翻译字数”改为“成功规避的文化风险数＋可复用的本地化创意案例”，并在交付物中保留审校者署名。能指着成品说“这句是我拦下来的”，尊严才有落点。</p>
+      <p class="countable">⑤ <strong>成长机会</strong>——“人机互训”：资深审校教 Z 世代文化判断，Z 世代教资深员工提示工程与工具链，把代际张力从冲突转成双向师徒制。</p>
+    </div>
+
+    <figure class="reveal">
+      <div class="figbox" style="display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;">
+        <div class="chart" id="ocaiChart"></div>
+        <div>
+          <div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-family:var(--serif-en);margin-bottom:12px;">Culture diagnosis</div>
+          <p style="font-size:14.2px;color:#2C3431;margin:0 0 14px;">用 OCAI 对本地化部门做一次快速诊断：<strong>现状</strong>落在层级型（流程合规、审校签核）与市场型（交付速度、字数 KPI）之间；<strong>目标</strong>需要向宗族型（心理安全、师徒关系）与活力型（允许实验、快速试错）移动。</p>
+          <p style="font-size:13.2px;color:var(--ink-2);margin:0;">这不是要否定流程，而是承认：<em>当产出从“字数”变成“判断”，管理方式也必须从“管控”变成“承载”。</em></p>
+        </div>
+      </div>
+      <figcaption><span class="fno">图 5</span><span>OCAI 组织文化象限：现状（层级型／市场型）与目标（宗族型／活力型）的迁移路径。模型依据 Cameron &amp; Quinn 的竞争性价值观框架，经 Lecture 8 讲授<span class="ref-mark">[4][6]</span>。</span></figcaption>
+    </figure>
+
+    <div class="prose">
+      <p class="countable">文化是变革的“免疫系统”（Lecture 8），仅靠制度不够。用 Beckhard-Harris 的 D×V×F&gt;R 检验：不满（D）是审校者的倦怠与流失；愿景（V）是“从字数供应商变成品牌信任的守门人”；初步行动（F）只需一个试点小组、一条预警规则；阻力（R）来自中层对旧指标的依赖<span class="ref-mark">[7]</span>。心理安全是前提——允许试错，人才敢对模型说“不”<span class="ref-mark">[4]</span>。</p>
+    </div>
+
+    <div class="risk">
+      <div class="h">设计边界 · What could go wrong</div>
+      <p>方案的风险很真实：预警阈值设得过高，会变成新的审批官僚，把效率红利吃掉；设得过低，则形同虚设。沙龙若无引导者，容易退化为吐槽会；“文化安全”若被管理者用作免责话术，反而会压抑真实异议。因此我为其配套了误报率、参与率与异议留存率三项监测指标，并把“预警规则由一线审校共同修订”写进治理条款——不假定它会自动成功。</p>
+    </div>
+
+    <div style="margin-top:38px;max-width:78ch;">
+      <div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-family:var(--serif-en);margin-bottom:8px;">KPI redesign</div>
+      <table class="kpi">
+        <thead><tr><th style="width:22%">维度</th><th style="width:39%">旧逻辑</th><th>新逻辑</th></tr></thead>
+        <tbody>
+          <tr><td>产出计量</td><td class="old">每日翻译字数／条数</td><td class="new">成功规避的文化风险数＋可复用创意案例</td></tr>
+          <tr><td>质量责任</td><td class="old">错误率归属于最后一位改稿人</td><td class="new">预警拦截与人工复核共同留痕，责任与权限对齐</td></tr>
+          <tr><td>成长评价</td><td class="old">资历与年限</td><td class="new">是否完成一次跨代知识互换（教或被教）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 ===================== -->
+<section class="section" id="m4">
+  <div class="wrap">
+    <div class="shead">
+      <div class="idx">04</div>
+      <h2 class="st">学期反思历程与未来行动路线图
+        <span class="en">Reflective Learning Journey &amp; Strategic Career Roadmap</span>
+      </h2>
+    </div>
+
+    <div class="prose">
+      <p class="countable">我用 Gibbs（1988）的反思循环复盘本学期三次认知转折，而非罗列“学到了什么”：描述、感受、再评价、分析，最后落到行动<span class="ref-mark">[8]</span>。三次转折的共同点是——每一次都不是获得新知识，而是旧解释失效了。</p>
+    </div>
+
+    <div class="turns">
+      <div class="turn reveal">
+        <div class="tno">TURN 01</div>
+        <div>
+          <h4>从“工具乐观”到“替代焦虑”</h4>
+          <p class="countable">课程初期我默认 AI 只是效率工具。第一次作业，我用大模型重译了实习时写过的英文材料——语法无可挑剔，读起来却像说明书：该委婉处过分直白，该留白处塞满形容词。那段文字我改了近两小时，改的不是语法，是分寸。焦虑的来源不是机器变强，而是我发现自己的训练方式，一直在训练可被替代的那部分。</p>
+          <div class="shift"><s>心智模型：语言能力＝竞争力</s> → <b>语言能力＝入场券</b></div>
+        </div>
+      </div>
+
+      <div class="turn reveal">
+        <div class="tno">TURN 02</div>
+        <div>
+          <h4>从“职业替代”到“任务再分配”</h4>
+          <p class="countable">Lecture 4 的框架让我把焦虑拆开：被自动化的是任务，不是职业。真正的风险不是“AI 会翻译”，而是“我只会翻译”。这也解释了为什么 WEF 的净增岗位数字无法安慰任何人——总量增加与个体失业可以同时为真。</p>
+          <div class="shift"><s>心智模型：保住岗位</s> → <b>重新组合任务</b></div>
+        </div>
+      </div>
+
+      <div class="turn reveal">
+        <div class="tno">TURN 03</div>
+        <div>
+          <h4>从“技能焦虑”到“位置意识”</h4>
+          <p class="countable">Lecture 9 的全球化与人口结构视角把问题翻转过来：当机器翻译让语言成本趋近于零，稀缺的不再是语言能力，而是“知道什么不能说”的判断力；而老龄化与人口收缩，正让这种判断力的持有者加速退场。英语专业不是我的短板，而是进入这个判断层的接口。</p>
+          <div class="shift"><s>心智模型：我要更懂技术</s> → <b>我要站在需要担责的位置</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p class="countable">但我也要写下三处盲区。第一，我曾把“人性化技能”浪漫化——共情其实可以被训练、被标准化，甚至被包装成服务话术；护城河不是“我是人”，而是“我做过足够多具体判断，并能为判断负责”。第二是技术深度：我对模型评估、偏差检测的理解仍停在概念层。第三，我的实践多在支持性岗位，熟悉“把事情做对”，却还没为一个市场的传播结果负过责。</p>
+      <p class="countable">还有一个方法上的盲区，是这次补写案例才发现的：我最初读到的几乎全是“译者被替代”的报道，直到查 ATA 2024 年的调查，才知道 425 名职业译员中仅 29.4% 真正把生成式 AI 纳入工作流<span class="ref-mark">[16]</span>。我把媒体叙事当成了行业实况。批判性反思的第一步，不是质疑技术，而是先怀疑自己正在引用的那个故事。</p>
+    </div>
+
+    <div class="road">
+      <div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-family:var(--serif-en);margin-bottom:22px;">Roadmap 2026.12 – 2029 · 跨境内容与品牌运营</div>
+      <div class="road-track">
+        <div class="phase">
+          <div class="when">2026.12 – 2027.06　硕士在读</div>
+          <div class="pt"></div>
+          <h4>把课程变成证据</h4>
+          <ul>
+            <li>把三门课业改写成可交付案例：跑通“术语库＋LLM＋人工审校”的完整 SOP</li>
+            <li>产出 3 个品牌本地化样本（原文、AI 初稿、我的改稿与逐条判断说明）</li>
+            <li>借香港的语言与枢纽环境，接触一个真实出海品牌的内容需求：实习或远程项目</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <div class="when">2027.07 – 2028.06　入职第一年</div>
+          <div class="pt"></div>
+          <h4>把证据带进真实市场</h4>
+          <ul>
+            <li>进入出海品牌的 content／marketing 团队，独立负责一个市场的社媒内容</li>
+            <li>补数据素养：用 A/B 测试而非直觉验证文案效果</li>
+            <li>建立母语审校伙伴网络与行业社群，把“文化判断”变成可调用的人脉资产</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <div class="when">2028.07 – 2029.12　区域专精</div>
+          <div class="pt"></div>
+          <h4>把位置做成标签</h4>
+          <ul>
+            <li>以“懂文化判断的内容运营”为标签，向本地化项目管理或品牌内容策略迁移</li>
+            <li>纵向深耕一个区域市场：语言＋文化＋平台规则</li>
+            <li>横向补齐 SEO、投放与短视频的基本盘，形成 T 型结构</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose values">
+      <div class="vlabel">Values · 价值立场</div>
+      <p class="countable">还有一层立场我尚未想清楚。这项技术压低的是语言服务的价格：受益的是能负担自动化的企业，受损的往往是议价能力最弱的自由译员与低资源语言的从业者。只谈“如何成为监督者”，等于默认这场再分配合理。Naver 关停众包平台时连历史译稿都不保留，说明在成本压力下，“体面退出”也不会自动发生——它需要被要求。我更愿把它当成需要协商的问题，而非需要适应的结果，这也是我选择做本地化、而不是做模型的原因。</p>
+    </div>
+
+    <div class="risk" style="border-left-color:var(--teal-3);">
+      <div class="h" style="color:var(--teal-2);">Plan B · 如果这条路变窄</div>
+      <p>若本地化岗位持续收缩，同一套能力可迁移至国际公共事务、跨境客服体验设计或国际教育市场——它们共享同一个内核：在文化差异中替组织做判断。这些路径我也并非零基础：社区服务与教学助理的经历，让我已经处理过纠纷调解与知识传递这两类最需要“转译”的沟通。路线图因此不是一条赌注，而是一组可复用的能力组合。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 AI ===================== -->
+<section class="section" id="m5">
+  <div class="wrap">
+    <div class="shead">
+      <div class="idx">05</div>
+      <h2 class="st">生成式 AI 使用声明
+        <span class="en">Declaration of Generative AI Use</span>
+      </h2>
+    </div>
+
+    <div class="prose">
+      <p style="margin-bottom:26px;">本作品集在写作、排版与可视化环节均使用了生成式 AI。为让人机边界可被核查，我按环节披露用途、修改程度与责任归属；凡标注“本人”的部分，其内容、判断或素材由我提供并确认，且经我逐句复核后定稿。</p>
+    </div>
+
+    <div class="declare">
+      <div><div class="k">核心论点</div><div class="v">选题、论点与四模块结构由本人提出；AI 用于追问与提供反例，取舍由本人完成。</div></div>
+      <div><div class="k">经历与素材</div><div class="v">全部实习、职务与时间取自本人简历原件；AI 只做叙述组织，未添加任何未发生的事件、职衔或数字。</div></div>
+      <div><div class="k">反思与判断</div><div class="v">三次转折的立意、盲区自述与路线图取舍由本人确定；段落初稿由 AI 起草，本人逐段改写并复核措辞。</div></div>
+      <div><div class="k">数据与引文</div><div class="v">所有数字均回查原始报告或课程讲义后引用；AI 提供的数字一律视为待核实，不直接采用。</div></div>
+      <div><div class="k">网页与图表</div><div class="v">HTML／CSS／SVG 代码由 AI 辅助编写；图表类型、维度设定、评分与信息层级由本人决定并逐项修改。</div></div>
+    </div>
+
+    <table class="ai">
+      <thead><tr><th style="width:16%">环节</th><th style="width:15%">工具</th><th style="width:30%">用途</th><th style="width:22%">我的处理</th><th>性质</th></tr></thead>
+      <tbody>
+        <tr><td>选题收敛</td><td>对话式 LLM</td><td>在“AI 与语言行业”内比较 4 个切口，罗列各自的反驳意见</td><td>自主选定本地化切口，反驳意见用于第二章自我设限</td><td><span class="pill own">本人主导</span></td></tr>
+        <tr><td>经历素材</td><td>—</td><td>未使用：实习职务、时间与职责由本人提供</td><td>提交简历原件作为唯一事实来源</td><td><span class="pill own">本人</span></td></tr>
+        <tr><td>资料检索</td><td>LLM＋搜索引擎</td><td>定位 WEF、MindShare、总署框架等原始出处；检索 Kindle Translate、Naver 关停、阿里 Marco、加航判例等案例的一手报道与判决书原文</td><td>逐条打开原始页面核对口径、年份与数字，剔除无法回溯到一手来源的说法</td><td><span class="pill part">AI 辅助</span></td></tr>
+        <tr><td>文字润色</td><td>对话式 LLM</td><td>对长句做压缩与语序调整，统一术语译名</td><td>逐句比对原意，保留个人语气，删除过度修饰</td><td><span class="pill part">AI 辅助</span></td></tr>
+        <tr><td>图表代码</td><td>LLM 生成 SVG／JS</td><td>实现流程图、雷达图、花瓣图、OCAI 象限与“四代演进”条的绘制逻辑</td><td>提供数据结构与设计约束，逐版调整视觉、交互与文案</td><td><span class="pill part">AI 辅助</span></td></tr>
+        <tr><td>反思起草</td><td>对话式 LLM</td><td>依据本人提供的实习与课程经历，起草三次转折的段落结构</td><td>逐段改写，删去不合语气的判断，并核对每个事实细节</td><td><span class="pill part">AI 辅助</span></td></tr>
+        <tr><td>事实核查</td><td>—</td><td>未委托：AI 不参与最终数据确认</td><td>对照讲义 PDF 与报告原文逐项确认</td><td><span class="pill own">本人</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="note" style="margin-top:26px;"><b>诚信声明</b>　本作品集不声称文本全部亲笔：多处段落由 AI 起草、经我改写与复核后定稿，如实披露如上。但其中不存在 AI 虚构的实习经历、数据或引文——全部经历可对照本人简历与证明人核验，全部数字可回溯至原始报告或讲义。若读者发现任何事实性错误，责任在我，而非工具。</div>
+  </div>
+</section>
+
+<!-- ===================== 06 REFS ===================== -->
+<section class="section" id="m6">
+  <div class="wrap">
+    <div class="shead">
+      <div class="idx">06</div>
+      <h2 class="st">参考文献
+        <span class="en">References</span>
+      </h2>
+    </div>
+    <ol class="refs">
+      <li>World Economic Forum. (2025). <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025" target="_blank" rel="noopener"><i>The Future of Jobs Report 2025</i></a>. Geneva: WEF. 引自官方新闻稿：2030 年前新增 1.7 亿岗位、淘汰 9,200 万、净增 7,800 万，22% 岗位面临变革。</li>
+      <li>INT6140 课程讲义. (2026). <i>Lecture 4: Emerging Skills and the Changing Nature of Work</i>. 香港教育大学全球新兴技术研究所（GIET）. 课程材料，经 Moodle 发放，无公开链接。</li>
+      <li>INT6140 课程讲义. (2026). <i>Lecture 9: Globalization and Demographic Shifts</i>. 香港教育大学 GIET. 课程材料，经 Moodle 发放。</li>
+      <li>INT6140 课程讲义. (2026). <i>Lecture 8: Organizational Culture and Change Management</i>. 香港教育大学 GIET. 课程材料，经 Moodle 发放。</li>
+      <li>U.S. Department of Health and Human Services. (2022). <a href="https://www.hhs.gov/sites/default/files/workplace-mental-health-well-being.pdf" target="_blank" rel="noopener"><i>Framework for Workplace Mental Health &amp; Well-Being</i></a>；及 MindShare Partners. (2021). <i>Mental Health at Work Report</i>. 数据经 Lecture 7 讲授引用（84% 一数见总署框架新闻稿）。</li>
+      <li>Cameron, K. S., &amp; Quinn, R. E. (2011). <a href="https://openlibrary.org/search?q=Diagnosing+and+Changing+Organizational+Culture" target="_blank" rel="noopener"><i>Diagnosing and Changing Organizational Culture: Based on the Competing Values Framework</i></a> (3rd ed.). Jossey-Bass.</li>
+      <li>Beckhard, R., &amp; Harris, R. T. (1987). <a href="https://openlibrary.org/search?q=Organizational+Transitions+Managing+Complex+Change" target="_blank" rel="noopener"><i>Organizational Transitions: Managing Complex Change</i></a> (2nd ed.). Addison-Wesley. 变革公式 D×V×F&gt;R.</li>
+      <li>Gibbs, G. (1988). <a href="https://www.brookes.ac.uk/OCSLD/Publications/" target="_blank" rel="noopener"><i>Learning by Doing: A Guide to Teaching and Learning Methods</i></a>. Further Education Unit, Oxford Polytechnic. 牛津布鲁克斯大学现提供免费电子版。</li>
+      <li>多邻国（Duolingo）“AI 优先”事件：von Ahn, L.（2025 年 4 月）致全员邮件内容经媒体报道转述；《财富》中文网（2025-05-27）<a href="https://www.fortunechina.com/shangye/c/2025-05/27/content_466178.htm" target="_blank" rel="noopener">《多邻国 CEO 突然改口，放弃人工智能优先的承诺》</a>；联合早报（2025-06-29）《多邻国的人工智能烦恼》；The New York Times（2025-08-17）对 Luis von Ahn 的访谈。Klarna 案例见同组报道。</li>
+      <li>CEATL (European Council of Literary Translators’ Associations) &amp; EWC (European Writers’ Council). (2025-11-24). <a href="https://www.ceatl.eu/books-cannot-be-translated-in-a-click" target="_blank" rel="noopener"><i>Books cannot be translated in a click!</i></a> 联合声明，布鲁塞尔。代表 91 个协会、约 260,000 名作者与译者；文中并提及 Audible 有声书自动翻译服务与荷兰出版社 Veen Bosch &amp; Keuning 的 AI 译书计划。<a href="https://europeanwriterscouncil.eu/?p=79779/" target="_blank" rel="noopener">EWC 版本全文</a>。</li>
+      <li>The Korea Herald. (2025-11). <a href="https://biz.heraldcorp.com/article/10606820" target="_blank" rel="noopener"><i>Naver’s Webtoon Translate to shut down</i></a>. 平台 2015 年 beta、2019 年正式上线，支持约 30 种语言，2025 年 11 月 26 日停止服务并永久删除全部翻译数据。</li>
+      <li>阿里国际 Marco 翻译大模型：2024 年 10 月 16 日发布；2025 年 7 月日均调用量突破 10 亿次（2023 年为 100 万次）；WMT 2025 六项语向第一；TransBench 评测（2025 年 5 月）首次引入幻觉率与文化禁忌指标。见<a href="https://new.qq.com/rain/a/20250801A04DCN00" target="_blank" rel="noopener">《跨境头部服务商均已接入阿里国际 AI 解决方案》</a>（2025-08）及<a href="https://supplier.alibaba.com/content/detail/PX002CY3G.htm" target="_blank" rel="noopener">阿里巴巴国际站商家案例页</a>。</li>
+      <li><a href="https://news.gmw.cn/2025-10/07/content_38327347.htm" target="_blank" rel="noopener">《大语言模型翻译的喜与忧》</a>. (2025-10-07). <i>光明日报</i>, 第 07 版. 含斯坦福大学关于低资源语言准确率比英语低 30%–50% 的研究转述，及中国网络文学 2023 年海外市场规模突破 30 亿元的数据。</li>
+      <li>关于 AI 翻译污染低资源语言的调查报道（2025-10）：<a href="https://news.qq.com/rain/a/20251010A04E8D00" target="_blank" rel="noopener">《AI 翻译正在“毒害”维基百科，将弱势语言推向灭绝》</a>. 夏威夷大学助理教授 Noah Haʻalilio Solomon 报告夏威夷语维基百科部分页面约 35% 词语无法被理解；语言学家 Richard Compton 评相关 AI 生成教材为“欺诈”；UNESCO 估计每两周有一种语言消亡。</li>
+      <li><a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do" target="_blank" rel="noopener"><i>Moffatt v. Air Canada</i></a>, 2024 BCCRT 149（不列颠哥伦比亚省民事审裁处，2024-02-14）。裁定航空公司对其网站聊天机器人的误导性陈述承担过失性虚假陈述责任，赔偿 812.02 加元。</li>
+      <li>职业译员生成式 AI 使用调查（2024 年初，425 名受访者）：29.4% 已将 GenAI 纳入工作流，其中 28.8% 使用时长超过一半；主要用于查语境义、改写与压缩；仅少数向客户披露。<a href="https://www.transcreate.it/?p=1858/" target="_blank" rel="noopener">载 <i>Translating and the Computer 46</i></a>（AsLing, 2024）, pp. 23–34.</li>
+    </ol>
+
+    <div class="note" style="margin-top:34px;max-width:78ch;"><b>关于本页</b>　作品集以 HTML／CSS／SVG 手工构建，无第三方框架与追踪脚本；可通过浏览器“打印 → 另存为 PDF”生成 A4 归档版本（已内置分页与配色适配）。</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="nm">李周函 <span class="nm-en">Li Zhouhan</span></div>
+      <div class="sub">INT6140 · 工作与人力的未来趋势　|　香港教育大学 全球新兴技术研究所<br>个人作品集 · 2026 年 11 月　|　<a href="mailto:18066669600@189.cn">18066669600@189.cn</a>　|　香港 · 西安</div>
+    </div>
+    <div class="right">
+      核心论述 <b id="wordcount2">约 3,650 字</b><br>
+      最近更新 <b>2026.11.29</b><br>
+      <b>本页可打印为 PDF 归档</b>
+    </div>
+  </div>
+</footer>
+
+<button class="print-btn" id="printBtn" type="button" aria-label="打印或导出 PDF">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+  打印 / 导出 PDF
+</button>
+
+<script src="assets/charts.js"></script>
+</body>
+</html>
