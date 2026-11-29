@@ -179,19 +179,19 @@
   ];
 
   /* ---------------------------------------------------------
-     JUDGMENT LEDGER — 一条稿件的判断路径（本方案自绘）
+     DUAL-SPEED WORKPLACE — 快轨、慢轨与回流带（本方案自绘）
      --------------------------------------------------------- */
-  function buildLedger() {
-    var host = document.getElementById('ledgerChart');
+  function buildDualSpeed() {
+    var host = document.getElementById('dualChart');
     if (!host) return;
 
-    var W = 880, H = 404;
+    var W = 880, H = 430;
     var INK = '#1A211E', INK2 = '#4B544F', MUT = '#838B85', LINE = '#E3DCD0';
     var TEAL = '#0F3A34', TEAL2 = '#1E6B5E', AMBER = '#B0763A', SAGE = '#4F9184';
     var SER = 'Iowan Old Style, Palatino, Georgia, serif';
 
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img',
-      'aria-label': '一条稿件的判断路径：模型给三版候选，人在每日二十条的判断预算内取舍，放行、拦截、退回三条出口分别留下署名、原因码与退回记录，汇总为周账本' }, host);
+      'aria-label': '双速工作场所结构图：任务按后果分流——低后果可逆内容走快轨，由机器生产加抽查；高后果不可逆内容走慢轨，享有独立时段、静音判断区与暂停发布权；判断完成后进入回流带，员工得到缓冲，问题回到术语库与排班' }, host);
     svg.style.width = '100%'; svg.style.height = 'auto';
 
     function arrow(x1, y1, x2, y2, color) {
@@ -203,60 +203,64 @@
         'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
     }
 
-    /* ---- 1 · 模型产出 ---- */
-    el('rect', { x: 18, y: 96, width: 148, height: 124, rx: 3, fill: '#FCFBF8', stroke: LINE }, svg);
-    txt(svg, 32, 118, 'MODEL OUTPUT', '', { 'font-size': '6.4', 'letter-spacing': '.2em', fill: MUT, 'font-family': SER });
-    txt(svg, 32, 141, '模型一次给', '', { 'font-size': '11.4', fill: INK });
-    txt(svg, 32, 158, '三版候选', '', { 'font-size': '11.4', fill: INK });
-    /* 三版候选：叠放的三张稿纸 */
-    [0, 1, 2].forEach(function (k) {
-      el('rect', { x: 26 + k * 6, y: 164 + k * 6, width: 106, height: 40, rx: 2,
-        fill: '#FDFCF9', stroke: '#DCD5C7' }, svg);
-    });
-    el('line', { x1: 40, y1: 181, x2: 110, y2: 181, stroke: '#E7E1D4', 'stroke-width': 1.6 }, svg);
-    el('line', { x1: 40, y1: 190, x2: 92, y2: 190, stroke: '#E7E1D4', 'stroke-width': 1.6 }, svg);
+    /* ---- 标题 ---- */
+    txt(svg, 20, 30, 'DUAL-SPEED WORKPLACE', '', { 'font-size': '7.4', 'letter-spacing': '.2em', fill: MUT, 'font-family': SER });
+    txt(svg, 20, 404, '生成速度由机器决定，交付速度由后果决定', '', { 'font-size': '10.2', fill: INK2 });
 
-    arrow(170, 158, 228, 158, INK2);
-    txt(svg, 199, 147, '取舍', '', { 'text-anchor': 'middle', 'font-size': '8.4', fill: MUT, 'letter-spacing': '.06em' });
+    /* ---- 1 · 任务入口 ---- */
+    el('rect', { x: 20, y: 128, width: 156, height: 180, rx: 3, fill: '#FCFBF8', stroke: LINE }, svg);
+    txt(svg, 36, 152, 'TASK INTAKE', '', { 'font-size': '6.4', 'letter-spacing': '.2em', fill: MUT, 'font-family': SER });
+    txt(svg, 36, 174, '任务进入', '', { 'font-size': '12.4', fill: INK });
+    txt(svg, 36, 200, '影响谁？', '', { 'font-size': '10.2', fill: INK2 });
+    txt(svg, 36, 218, '错了会怎样？', '', { 'font-size': '10.2', fill: INK2 });
+    txt(svg, 36, 236, '需要什么判断？', '', { 'font-size': '10.2', fill: INK2 });
+    txt(svg, 36, 264, '按后果分流', '', { 'font-size': '8.6', fill: MUT, 'letter-spacing': '.05em' });
 
-    /* ---- 2 · 判断预算 ---- */
-    el('rect', { x: 232, y: 58, width: 272, height: 200, rx: 3, fill: '#FBFCFA', stroke: '#D9D2C4' }, svg);
-    txt(svg, 248, 84, '判断预算', '', { 'font-size': '13.4', 'font-weight': '600', fill: TEAL });
-    txt(svg, 248, 100, 'JUDGMENT BUDGET', '', { 'font-size': '6.4', 'letter-spacing': '.18em', fill: TEAL2, 'font-family': SER });
-    for (var i = 0; i < 20; i++) {
-      var rr = Math.floor(i / 10), cc = i % 10;
-      var bx = 248 + cc * 25, by = 112 + rr * 20;
-      if (i < 12) {
-        el('rect', { x: bx, y: by, width: 22, height: 14, rx: 1, fill: '#D2E4DB', stroke: TEAL2, 'stroke-opacity': '.38' }, svg);
-      } else {
-        el('rect', { x: bx + 0.5, y: by + 0.5, width: 21, height: 13, rx: 1, fill: 'none',
-          stroke: LINE, 'stroke-dasharray': '2 2' }, svg);
-      }
-    }
-    txt(svg, 248, 172, '已用 12 / 20 条 · 18 分钟', '', { 'font-size': '10.6', fill: INK2 });
-    txt(svg, 248, 193, '额度用完 → 排到下一窗口', '', { 'font-size': '9.4', fill: INK2 });
-    txt(svg, 248, 210, '单条最短判断 15 分钟', '', { 'font-size': '9.4', fill: INK2 });
-    txt(svg, 248, 234, '定额 · 排期 · 不加班补', '', { 'font-size': '8.6', fill: MUT, 'letter-spacing': '.05em' });
+    /* ---- 2 · 快轨 ---- */
+    el('rect', { x: 208, y: 62, width: 476, height: 76, rx: 3, fill: '#FBFCFA', stroke: LINE }, svg);
+    el('rect', { x: 208, y: 62, width: 3, height: 76, fill: AMBER }, svg);
+    txt(svg, 224, 86, '快轨 · FAST LANE', '', { 'font-size': '12.6', 'font-weight': '600', fill: AMBER });
+    txt(svg, 224, 106, '机器生产 + 抽查', '', { 'font-size': '11.2', fill: INK });
+    txt(svg, 224, 124, '低后果 · 可逆 · 可批量', '', { 'font-size': '9.4', fill: MUT });
 
-    /* ---- 3 · 三条出口 ---- */
-    var ROWS = [
-      { y: 76,  color: TEAL2, t: '放行 → 终稿', s: '署名链：初判 / 终审 / 文化复核' },
-      { y: 150, color: AMBER, t: '拦截 → 计为产出', s: '原因码：禁忌 · 语调 · 事实 · 术语' },
-      { y: 224, color: SAGE,  t: '退回 → 补上下文', s: '不消耗预算额度，只记一次退回' }
-    ];
-    ROWS.forEach(function (r) {
-      el('rect', { x: 556, y: r.y, width: 306, height: 58, rx: 3, fill: '#FFFDF9', stroke: LINE }, svg);
-      el('rect', { x: 556, y: r.y, width: 2.5, height: 58, fill: r.color }, svg);
-      txt(svg, 574, r.y + 24, r.t, '', { 'font-size': '11.6', 'font-weight': '600', fill: INK });
-      txt(svg, 574, r.y + 42, r.s, '', { 'font-size': '9', fill: MUT });
-      arrow(504, 158, 552, r.y + 29, r.color);
-    });
+    /* ---- 3 · 慢轨 ---- */
+    el('rect', { x: 208, y: 164, width: 476, height: 104, rx: 3, fill: '#FBFCFA', stroke: LINE }, svg);
+    el('rect', { x: 208, y: 164, width: 3, height: 104, fill: TEAL }, svg);
+    txt(svg, 224, 188, '慢轨 · SLOW LANE', '', { 'font-size': '12.6', 'font-weight': '600', fill: TEAL });
+    txt(svg, 224, 208, '独立时段 · 静音判断区 · 暂停发布权', '', { 'font-size': '11.2', fill: INK });
+    txt(svg, 224, 226, '高后果 · 不可逆 · 不被打断', '', { 'font-size': '9.4', fill: MUT });
+    txt(svg, 224, 246, '文化守门人不按拦截效率考核', '', { 'font-size': '9.4', fill: INK2 });
 
-    /* ---- 4 · 周账本 ---- */
-    el('rect', { x: 18, y: 300, width: 844, height: 76, rx: 3, fill: '#F3EEE6' }, svg);
-    txt(svg, 34, 325, 'WEEKLY LEDGER · 三条出口汇入同一本账', '', { 'font-size': '7.4', 'letter-spacing': '.16em', fill: '#6F7772', 'font-family': SER });
-    txt(svg, 34, 351, '拦截 37 条　·　署名覆盖 100%　·　额度超支 0　·　非工作时段审校 0 小时', '', { 'font-size': '11.2', fill: '#2C3431' });
-    txt(svg, 34, 369, '字段全部取自现有 LQA 工具与排班表，不需要新系统', '', { 'font-size': '8.8', fill: '#7C847E' });
+    /* ---- 4 · 回流带 ---- */
+    el('rect', { x: 208, y: 296, width: 476, height: 72, rx: 3, fill: '#FBFCFA', stroke: LINE }, svg);
+    el('rect', { x: 208, y: 296, width: 3, height: 72, fill: SAGE }, svg);
+    txt(svg, 224, 320, '回流带 · RETURN BELT', '', { 'font-size': '12.6', 'font-weight': '600', fill: SAGE });
+    txt(svg, 224, 340, '判断后缓冲 · 问题回术语库与排班', '', { 'font-size': '11.2', fill: INK });
+    txt(svg, 224, 358, '不靠个人请假', '', { 'font-size': '9.4', fill: MUT });
+
+    /* ---- 5 · 右侧出口 ---- */
+    el('rect', { x: 706, y: 66, width: 154, height: 58, rx: 3, fill: '#FFFDF9', stroke: LINE }, svg);
+    txt(svg, 720, 90, '批量交付', '', { 'font-size': '11.4', 'font-weight': '600', fill: INK });
+    txt(svg, 720, 108, 'DELIVERY', '', { 'font-size': '6.2', 'letter-spacing': '.18em', fill: MUT, 'font-family': SER });
+
+    el('rect', { x: 706, y: 164, width: 154, height: 104, rx: 3, fill: '#FFFDF9', stroke: LINE }, svg);
+    el('rect', { x: 706, y: 164, width: 2.5, height: 104, fill: TEAL2 }, svg);
+    txt(svg, 720, 188, '慢轨出口', '', { 'font-size': '11.4', 'font-weight': '600', fill: INK });
+    txt(svg, 720, 210, '放行 → 署名', '', { 'font-size': '9.8', fill: INK2 });
+    txt(svg, 720, 230, '拦截 → 复核', '', { 'font-size': '9.8', fill: INK2 });
+    txt(svg, 720, 250, '退回 → 补简报', '', { 'font-size': '9.8', fill: INK2 });
+
+    /* ---- 6 · 连接箭头 ---- */
+    arrow(176, 100, 208, 100, AMBER);
+    txt(svg, 192, 91, '低风险', '', { 'text-anchor': 'middle', 'font-size': '8.2', fill: MUT });
+    arrow(176, 216, 208, 216, TEAL);
+    txt(svg, 192, 207, '高风险', '', { 'text-anchor': 'middle', 'font-size': '8.2', fill: MUT });
+    arrow(684, 100, 706, 100, INK2);
+    arrow(684, 216, 706, 216, TEAL2);
+    arrow(446, 268, 446, 296, SAGE);
+    txt(svg, 458, 285, '判断完成', '', { 'font-size': '8.2', fill: MUT });
+    arrow(208, 332, 100, 310, SAGE);
+    txt(svg, 120, 322, '回流', '', { 'font-size': '8.2', fill: MUT });
   }
 
   /* ---------------------------------------------------------
@@ -319,7 +323,7 @@
 
   function init() {
     buildRadar();
-    buildLedger();
+    buildDualSpeed();
     wordCount();
     scrollSpy();
     reveal();
