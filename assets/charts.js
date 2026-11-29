@@ -316,7 +316,7 @@
       if (m) n += m.length;
     });
     var label = '约 ' + (Math.round(n / 50) * 50).toLocaleString('en-US') + ' 字';
-    ['wordcount', 'wordcount2'].forEach(function (id) {
+    ['wordcount', 'wordcount2', 'wordcount3'].forEach(function (id) {
       var node = document.getElementById(id);
       if (node) node.textContent = label;
     });
