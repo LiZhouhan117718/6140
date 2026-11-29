@@ -752,7 +752,7 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .figbox{ box-shadow:none; padding:10px; page-break-inside:avoid; }
   figure{ page-break-inside:avoid; margin:18px 0; }
   .turn, .phase, .declare, .risk{ page-break-inside:avoid; }
-  .nav, .chart-legend{ display:none !important; }
+  .nav, .chart-legend, .toggle-set{ display:none !important; }
   a{ border:0; color:#111; }
   ol.refs a{ border:0; color:#111; }
   .reveal{ opacity:1 !important; transform:none !important; }
