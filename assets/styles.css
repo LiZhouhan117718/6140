@@ -331,10 +331,7 @@ figcaption .fno{ font-family:var(--serif-en); font-size:10.5px; letter-spacing:.
 .flow-row.ai .step{ border-color:rgba(30,107,94,.20); }
 .flow-row.ai .step::after{ background:rgba(30,107,94,.28); }
 
-.legend-inline{ display:flex; gap:18px; flex-wrap:wrap; margin-top:16px; font-size:11px; color:var(--ink-3); }
-.legend-inline i{ display:inline-block; width:9px; height:9px; margin-right:5px; vertical-align:middle; border:1px solid var(--line); }
-.legend-inline .l1 i{ background:#F7F7F4; }
-.legend-inline .l2 i{ background:#EDF3EF; border-color:rgba(30,107,94,.3); }
+.fig-note{ margin:13px 0 0; font-size:10.6px; line-height:1.75; color:#656D67; }
 
 .loopback{
   margin-top:0; position:relative; height:52px;
@@ -774,6 +771,7 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .loopback{ height:34px; }
   .loopback .line{ top:10px; }
   .loopback .txt{ font-size:7.2pt; }
+  .fig-note{ font-size:6.8pt; margin-top:8px; line-height:1.55; }
 
   .techcard{ page-break-inside:avoid; margin-bottom:22px; }
   .tc-grid > div:nth-child(3){ grid-column:1 / -1; }
