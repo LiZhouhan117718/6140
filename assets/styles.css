@@ -398,19 +398,21 @@ table.kpi tr td:first-child{ color:var(--ink); font-weight:500; }
 table.kpi .old{ color:var(--ink-3); text-decoration:line-through; text-decoration-color:rgba(163,74,53,.5); }
 table.kpi .new{ color:var(--teal); font-weight:500; }
 
-/* 设计构成表 */
-.dtable{ margin:16px 0 0; }
-table.design{ width:100%; border-collapse:collapse; font-size:13px; }
-table.design th{
-  text-align:left; font-weight:500; font-size:10.4px; letter-spacing:.14em; text-transform:uppercase;
-  color:var(--ink-3); border-bottom:1px solid var(--ink-3); padding:0 14px 9px 0; font-family:var(--serif-en);
+/* 三份可签字的文件 */
+.docs{ display:grid; gap:13px; margin:20px 0 0; }
+.doc{
+  border:1px solid var(--line); border-left:2px solid var(--teal-3);
+  background:#FCFBF8; padding:15px 20px 14px;
 }
-table.design td{ padding:13px 16px 13px 0; border-bottom:1px solid var(--line-2); vertical-align:top; color:#2C3431; line-height:1.72; }
-table.design tr td:first-child{ color:var(--ink); }
-table.design .dname{ display:block; font-weight:600; font-size:13.6px; letter-spacing:.04em; }
-table.design .den{ display:block; font-family:var(--serif-en); font-size:9.2px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); margin-top:4px; }
-table.design .was{ color:var(--ink-3); }
-table.design .sig{ display:block; margin-top:6px; font-size:11.2px; color:var(--teal-2); letter-spacing:.02em; }
+.doc .dh{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:9px; }
+.doc .dn{ font-size:14.2px; font-weight:600; color:var(--ink); letter-spacing:.02em; }
+.doc .den{
+  font-family:var(--serif-en); font-size:9px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+.doc dl{ margin:0; display:grid; grid-template-columns:58px 1fr; gap:6px 14px; }
+.doc dt{ font-size:10.6px; letter-spacing:.08em; color:var(--teal-2); padding-top:4px; white-space:nowrap; }
+.doc dd{ margin:0; font-size:13.2px; line-height:1.74; color:var(--ink-2); }
 
 /* 创新点 */
 .innov{
@@ -736,15 +738,11 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   table.cases td:nth-child(2)::before{ content:"机制 · Mechanism"; }
   table.cases td:nth-child(3)::before{ content:"影响 · Who bears it"; }
   table.cases .cname{ font-size:14.6px; }
-  /* 设计构成表在窄屏改为逐条堆叠 */
-  table.design, table.design tbody, table.design tr, table.design td{ display:block; width:auto !important; }
-  table.design thead{ display:none; }
-  table.design tr{ padding:14px 0 12px; border-bottom:1px solid var(--line-2); }
-  table.design td{ border:0; padding:0 0 7px; }
-  table.design td:first-child{ display:flex; align-items:baseline; gap:9px; margin-bottom:3px; }
-  table.design .den{ margin-top:0; }
-  table.design td.was{ font-size:12.8px; color:var(--ink-3); }
-  table.design td.was::before{ content:"行业默认 · "; font-family:var(--serif-en); font-size:9px; letter-spacing:.12em; text-transform:uppercase; }
+  /* 三份文件在窄屏改为单列，标签独立成行 */
+  .doc{ padding:13px 15px 12px; }
+  .doc dl{ grid-template-columns:1fr; gap:2px 0; }
+  .doc dt{ padding-top:6px; }
+  .doc dd{ font-size:12.8px; }
   .imp{ grid-template-columns:1fr; gap:10px; padding:18px 0; }
   .imp .lv{ display:flex; align-items:baseline; gap:10px; }
   .imp .lv span{ margin-top:0; }
@@ -788,9 +786,11 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .quote p{ font-size:12pt; }
   .figbox{ box-shadow:none; padding:10px; page-break-inside:avoid; }
   figure{ page-break-inside:avoid; margin:18px 0; }
-  .turn, .phase, .declare, .risk, .innov, table.design{ page-break-inside:avoid; }
+  .turn, .phase, .declare, .risk, .innov, .doc{ page-break-inside:avoid; }
   .innov li{ font-size:9.4pt; }
-  table.design td{ font-size:9.2pt; padding:9px 12px 9px 0; }
+  .doc{ padding:11px 15px 10px; }
+  .doc dd{ font-size:9.2pt; line-height:1.62; }
+  .doc dt{ font-size:7.6pt; }
   .nav, .chart-legend, .toggle-set{ display:none !important; }
   a{ border:0; color:#111; }
   ol.refs a{ border:0; color:#111; }

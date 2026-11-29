@@ -178,136 +178,85 @@
       tags: ['人机互训', '双向师徒'] }
   ];
 
-  function buildPetals() {
-    var host = document.getElementById('petalChart');
-    if (!host) return;
-
-    /* 版式参照 U.S. Surgeon General 五要素框架图：
-       五枚彩色花瓣自中央枢纽向外展开，每瓣两侧各挂一枚机制标签 */
-    var W = 780, H = 640, cx = 390, cy = 322, L = 238, PW = 62, R0 = 24, HUB = 50;
-    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img',
-      'aria-label': '五维员工福祉花瓣模型：五枚花瓣各配两项落地机制，中心为审校者之声与公平' }, host);
-    svg.style.width = '100%'; svg.style.height = 'auto';
-
-    function petalPath() {
-      var len = L - R0, sh = len - PW, wIn = PW * 0.58;
-      return 'M' + (cx - wIn) + ' ' + (cy - R0) +
-        ' C' + (cx - PW) + ' ' + (cy - R0 - len * 0.20) + ' ' + (cx - PW) + ' ' + (cy - R0 - len * 0.48) + ' ' + (cx - PW) + ' ' + (cy - R0 - sh) +
-        ' A' + PW + ' ' + PW + ' 0 0 1 ' + (cx + PW) + ' ' + (cy - R0 - sh) +
-        ' C' + (cx + PW) + ' ' + (cy - R0 - len * 0.48) + ' ' + (cx + PW) + ' ' + (cy - R0 - len * 0.20) + ' ' + (cx + wIn) + ' ' + (cy - R0) +
-        ' Z';
-    }
-
-    for (var i = 0; i < PETALS.length; i++) {
-      el('path', { d: petalPath(), fill: '#FDFBF7', stroke: PETALS[i].color, 'stroke-width': 4,
-        'stroke-linejoin': 'round', transform: 'rotate(' + (i * 72) + ' ' + cx + ' ' + cy + ')' }, svg);
-    }
-
-    /* ---- 花瓣内：维度名 + 英文名 ---- */
-    PETALS.forEach(function (p, i) {
-      var rad = (-90 + i * 72) * Math.PI / 180;
-      var rr = R0 + (L - R0) * 0.50;
-      var nx = cx + Math.cos(rad) * rr, ny = cy + Math.sin(rad) * rr;
-      var base = ny - (p.lines.length - 1) * 8 - 5;
-      p.lines.forEach(function (ln, k) {
-        txt(svg, nx, base + k * 18, ln, 'petal-name', { 'text-anchor': 'middle',
-          'font-size': '15', 'font-weight': '600', style: 'fill:' + p.color });
-      });
-      txt(svg, nx, base + p.lines.length * 17 + 2, p.en, 'petal-en',
-        { 'text-anchor': 'middle', 'font-size': '7.4', 'letter-spacing': '.03em',
-          style: 'fill:' + p.color + ';opacity:.7' });
-    });
-
-    /* ---- 机制标签：挂在花瓣外侧，左右各一枚 ---- */
-    PETALS.forEach(function (p, i) {
-      var a = (-90 + i * 72) * Math.PI / 180;
-      var ux = Math.cos(a), uy = Math.sin(a);
-      var px = -uy, py = ux;
-      var rT = L - 8;
-      p.tags.forEach(function (t, k) {
-        var hw = (t.length * 10.6 + 24) / 2;
-        var side = k === 0 ? -1 : 1;
-        var d0 = PW * 0.56 + 9 + hw;
-        var gx = cx + ux * rT + px * d0 * side;
-        var gy = cy + uy * rT + py * d0 * side;
-        var ax = cx + ux * (rT - 6) + px * PW * 0.52 * side;
-        var ay = cy + uy * (rT - 6) + py * PW * 0.52 * side;
-        el('line', { x1: ax, y1: ay, x2: gx, y2: gy, stroke: p.color,
-          'stroke-width': 1, 'stroke-opacity': '.3' }, svg);
-        el('rect', { x: gx - hw, y: gy - 11.5, width: hw * 2, height: 23,
-          rx: 11.5, fill: '#FFFDF9', stroke: p.color, 'stroke-width': 1, 'stroke-opacity': '.45' }, svg);
-        txt(svg, gx, gy + 3.4, t, 'petal-tag', { 'text-anchor': 'middle',
-          'font-size': '10.6', 'font-weight': '500', style: 'fill:' + p.color });
-      });
-    });
-
-    /* ---- 中心枢纽 ---- */
-    el('circle', { cx: cx, cy: cy, r: HUB + 6, fill: 'none', stroke: '#E2DACB',
-      'stroke-width': 1, 'stroke-dasharray': '1 5' }, svg);
-    el('circle', { cx: cx, cy: cy, r: HUB, fill: '#FFFDF9', stroke: '#D8D0C0', 'stroke-width': 1 }, svg);
-    txt(svg, cx, cy - 12, 'CENTERED ON', '', { 'text-anchor': 'middle', 'font-size': '6.6',
-      'letter-spacing': '.18em', style: 'fill:#8B948E' });
-    txt(svg, cx, cy + 6, '审校者之声', '', { 'text-anchor': 'middle', 'font-size': '13.4',
-      'font-weight': '600', style: 'fill:#0F3A34' });
-    txt(svg, cx, cy + 23, '与公平', '', { 'text-anchor': 'middle', 'font-size': '13.4',
-      'font-weight': '600', style: 'fill:#0F3A34' });
-  }
-
   /* ---------------------------------------------------------
-     OCAI — 文化象限
+     JUDGMENT LEDGER — 一条稿件的判断路径（本方案自绘）
      --------------------------------------------------------- */
-  function buildOCAI() {
-    var host = document.getElementById('ocaiChart');
+  function buildLedger() {
+    var host = document.getElementById('ledgerChart');
     if (!host) return;
 
-    var W = 440, H = 440, cx = 220, cy = 220, q = 174;
+    var W = 880, H = 404;
+    var INK = '#1A211E', INK2 = '#4B544F', MUT = '#838B85', LINE = '#E3DCD0';
+    var TEAL = '#0F3A34', TEAL2 = '#1E6B5E', AMBER = '#B0763A', SAGE = '#4F9184';
+    var SER = 'Iowan Old Style, Palatino, Georgia, serif';
+
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img',
-      'aria-label': 'OCAI 组织文化象限图：现状位于层级型与市场型之间，目标指向宗族型与活力型' }, host);
+      'aria-label': '一条稿件的判断路径：模型给三版候选，人在每日二十条的判断预算内取舍，放行、拦截、退回三条出口分别留下署名、原因码与退回记录，汇总为周账本' }, host);
     svg.style.width = '100%'; svg.style.height = 'auto';
 
-    var defs = el('defs', {}, svg);
-    var marker = el('marker', { id: 'arrowHead', markerWidth: 9, markerHeight: 9, refX: 7, refY: 3.2,
-      orient: 'auto', markerUnits: 'strokeWidth' }, defs);
-    el('path', { d: 'M0 0 L7 3.2 L0 6.4 Z', fill: '#B0763A' }, marker);
+    function arrow(x1, y1, x2, y2, color) {
+      var mx = (x1 + x2) / 2;
+      el('path', { d: 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + (x2 - 3) + ' ' + y2,
+        fill: 'none', stroke: color, 'stroke-width': 1.15, 'stroke-opacity': '.5' }, svg);
+      el('path', { d: 'M' + (x2 - 8) + ' ' + (y2 - 3.2) + ' L' + x2 + ' ' + y2 + ' L' + (x2 - 8) + ' ' + (y2 + 3.2),
+        fill: 'none', stroke: color, 'stroke-width': 1.15, 'stroke-opacity': '.65',
+        'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+    }
 
-    var quads = [
-      { x: 46, y: 46, fill: 'rgba(30,107,94,.13)', name: '宗族型', en: 'CLAN', sub: '协作 · 师徒 · 心理安全' },
-      { x: 220, y: 46, fill: 'rgba(176,118,58,.10)', name: '活力型', en: 'ADHOCRACY', sub: '实验 · 试错 · 敏捷' },
-      { x: 46, y: 220, fill: 'rgba(15,58,52,.05)', name: '层级型', en: 'HIERARCHY', sub: '流程 · 合规 · 签核' },
-      { x: 220, y: 220, fill: 'rgba(15,58,52,.09)', name: '市场型', en: 'MARKET', sub: '交付 · KPI · 竞争' }
+    /* ---- 1 · 模型产出 ---- */
+    el('rect', { x: 18, y: 96, width: 148, height: 124, rx: 3, fill: '#FCFBF8', stroke: LINE }, svg);
+    txt(svg, 32, 118, 'MODEL OUTPUT', '', { 'font-size': '6.4', 'letter-spacing': '.2em', fill: MUT, 'font-family': SER });
+    txt(svg, 32, 141, '模型一次给', '', { 'font-size': '11.4', fill: INK });
+    txt(svg, 32, 158, '三版候选', '', { 'font-size': '11.4', fill: INK });
+    /* 三版候选：叠放的三张稿纸 */
+    [0, 1, 2].forEach(function (k) {
+      el('rect', { x: 26 + k * 6, y: 164 + k * 6, width: 106, height: 40, rx: 2,
+        fill: '#FDFCF9', stroke: '#DCD5C7' }, svg);
+    });
+    el('line', { x1: 40, y1: 181, x2: 110, y2: 181, stroke: '#E7E1D4', 'stroke-width': 1.6 }, svg);
+    el('line', { x1: 40, y1: 190, x2: 92, y2: 190, stroke: '#E7E1D4', 'stroke-width': 1.6 }, svg);
+
+    arrow(170, 158, 228, 158, INK2);
+    txt(svg, 199, 147, '取舍', '', { 'text-anchor': 'middle', 'font-size': '8.4', fill: MUT, 'letter-spacing': '.06em' });
+
+    /* ---- 2 · 判断预算 ---- */
+    el('rect', { x: 232, y: 58, width: 272, height: 200, rx: 3, fill: '#FBFCFA', stroke: '#D9D2C4' }, svg);
+    txt(svg, 248, 84, '判断预算', '', { 'font-size': '13.4', 'font-weight': '600', fill: TEAL });
+    txt(svg, 248, 100, 'JUDGMENT BUDGET', '', { 'font-size': '6.4', 'letter-spacing': '.18em', fill: TEAL2, 'font-family': SER });
+    for (var i = 0; i < 20; i++) {
+      var rr = Math.floor(i / 10), cc = i % 10;
+      var bx = 248 + cc * 25, by = 112 + rr * 20;
+      if (i < 12) {
+        el('rect', { x: bx, y: by, width: 22, height: 14, rx: 1, fill: '#D2E4DB', stroke: TEAL2, 'stroke-opacity': '.38' }, svg);
+      } else {
+        el('rect', { x: bx + 0.5, y: by + 0.5, width: 21, height: 13, rx: 1, fill: 'none',
+          stroke: LINE, 'stroke-dasharray': '2 2' }, svg);
+      }
+    }
+    txt(svg, 248, 172, '已用 12 / 20 条 · 18 分钟', '', { 'font-size': '10.6', fill: INK2 });
+    txt(svg, 248, 193, '额度用完 → 排到下一窗口', '', { 'font-size': '9.4', fill: INK2 });
+    txt(svg, 248, 210, '单条最短判断 15 分钟', '', { 'font-size': '9.4', fill: INK2 });
+    txt(svg, 248, 234, '定额 · 排期 · 不加班补', '', { 'font-size': '8.6', fill: MUT, 'letter-spacing': '.05em' });
+
+    /* ---- 3 · 三条出口 ---- */
+    var ROWS = [
+      { y: 76,  color: TEAL2, t: '放行 → 终稿', s: '署名链：初判 / 终审 / 文化复核' },
+      { y: 150, color: AMBER, t: '拦截 → 计为产出', s: '原因码：禁忌 · 语调 · 事实 · 术语' },
+      { y: 224, color: SAGE,  t: '退回 → 补上下文', s: '不消耗预算额度，只记一次退回' }
     ];
-    quads.forEach(function (qd) {
-      el('rect', { x: qd.x, y: qd.y, width: q, height: q, fill: qd.fill }, svg);
-      txt(svg, qd.x + 13, qd.y + 24, qd.name, { 'font-size': '13', fill: '#1A211E', 'font-weight': '600' });
-      txt(svg, qd.x + 13, qd.y + 39, qd.en, { 'font-size': '8.4', fill: '#838B85', 'letter-spacing': '.16em' });
-      txt(svg, qd.x + 13, qd.y + 55, qd.sub, { 'font-size': '9.4', fill: '#838B85' });
+    ROWS.forEach(function (r) {
+      el('rect', { x: 556, y: r.y, width: 306, height: 58, rx: 3, fill: '#FFFDF9', stroke: LINE }, svg);
+      el('rect', { x: 556, y: r.y, width: 2.5, height: 58, fill: r.color }, svg);
+      txt(svg, 574, r.y + 24, r.t, '', { 'font-size': '11.6', 'font-weight': '600', fill: INK });
+      txt(svg, 574, r.y + 42, r.s, '', { 'font-size': '9', fill: MUT });
+      arrow(504, 158, 552, r.y + 29, r.color);
     });
 
-    /* axes */
-    el('line', { x1: cx, y1: 40, x2: cx, y2: 400, stroke: '#B9B2A4', 'stroke-width': 1 }, svg);
-    el('line', { x1: 40, y1: cy, x2: 400, y2: cy, stroke: '#B9B2A4', 'stroke-width': 1 }, svg);
-
-    txt(svg, cx, 30, '灵活 · FLEXIBILITY', { 'text-anchor': 'middle', 'font-size': '8.6', fill: '#838B85', 'letter-spacing': '.16em' });
-    txt(svg, cx, 418, '稳定 · STABILITY', { 'text-anchor': 'middle', 'font-size': '8.6', fill: '#838B85', 'letter-spacing': '.16em' });
-    txt(svg, 30, cy, '内部', { 'text-anchor': 'middle', 'font-size': '8.6', fill: '#838B85',
-      transform: 'rotate(-90 30 220)' });
-    txt(svg, 412, cy, '外部', { 'text-anchor': 'middle', 'font-size': '8.6', fill: '#838B85',
-      transform: 'rotate(90 412 220)' });
-
-    /* markers */
-    var from = { x: 196, y: 318 }, to = { x: 258, y: 136 };
-
-    el('line', { x1: from.x, y1: from.y, x2: to.x, y2: to.y, stroke: '#B0763A',
-      'stroke-width': 1.6, 'stroke-dasharray': '5 4', 'marker-end': 'url(#arrowHead)' }, svg);
-
-    el('circle', { cx: from.x, cy: from.y, r: 6.5, fill: '#fff', stroke: '#4B544F', 'stroke-width': 2 }, svg);
-    txt(svg, from.x - 14, from.y + 5, '现状 2026', { 'text-anchor': 'end', 'font-size': '10',
-      fill: '#3B443F', 'letter-spacing': '.04em', 'font-weight': '500' }, Object.assign({}, HALO));
-
-    el('circle', { cx: to.x, cy: to.y, r: 7.5, fill: '#0F3A34' }, svg);
-    el('circle', { cx: to.x, cy: to.y, r: 13, fill: 'none', stroke: '#0F3A34', 'stroke-opacity': '.22' }, svg);
-    txt(svg, to.x + 18, to.y + 4, '目标 2028', { 'text-anchor': 'start', 'font-size': '10',
-      fill: '#0F3A34', 'letter-spacing': '.04em', 'font-weight': '600' }, Object.assign({}, HALO));
+    /* ---- 4 · 周账本 ---- */
+    el('rect', { x: 18, y: 300, width: 844, height: 76, rx: 3, fill: '#F3EEE6' }, svg);
+    txt(svg, 34, 325, 'WEEKLY LEDGER · 三条出口汇入同一本账', '', { 'font-size': '7.4', 'letter-spacing': '.16em', fill: '#6F7772', 'font-family': SER });
+    txt(svg, 34, 351, '拦截 37 条　·　署名覆盖 100%　·　额度超支 0　·　非工作时段审校 0 小时', '', { 'font-size': '11.2', fill: '#2C3431' });
+    txt(svg, 34, 369, '字段全部取自现有 LQA 工具与排班表，不需要新系统', '', { 'font-size': '8.8', fill: '#7C847E' });
   }
 
   /* ---------------------------------------------------------
@@ -370,8 +319,7 @@
 
   function init() {
     buildRadar();
-    buildPetals();
-    buildOCAI();
+    buildLedger();
     wordCount();
     scrollSpy();
     reveal();
