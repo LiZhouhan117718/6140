@@ -246,7 +246,7 @@ h1 .thin{ display:block; font-weight:400; color:var(--ink); font-size:.56em; lin
   margin:26px 0 8px; line-height:1.7;
 }
 .prose h4 + p{ margin-top:0; }
-.prose p{ font-size:15.6px; color:#2C3431; }
+.prose p{ font-size:15.6px; color:#2C3431; text-wrap:pretty; }
 .prose .lead{ font-size:17px; line-height:1.95; color:#232B27; }
 .prose .lead::first-line{ letter-spacing:.02em; }
 
@@ -473,6 +473,13 @@ table.kpi .new{ color:var(--teal); font-weight:500; }
 .tl-body li::before{ content:""; position:absolute; left:0; top:11px; width:5px; height:1px; background:var(--ink-3); }
 .tl-out{ margin-top:9px; font-size:12.4px; color:var(--teal-2); }
 .tl-out b{ font-weight:600; }
+
+/* 简化时间轴：只标节点与方向，具体内容用正文展开 */
+.tl-simple{ margin:26px 0 24px; }
+.tl-simple .tl-item{ padding-bottom:18px; }
+.tl-simple .tl-when{ white-space:nowrap; }
+.tl-simple .tl-node::before{ bottom:-18px; }
+.tl-simple .tl-body h4{ margin:0; font-size:15.4px; line-height:1.7; }
 
 /* disclaimer / risk */
 .risk{
@@ -733,6 +740,8 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .tl-item{ grid-template-columns:74px 18px 1fr; column-gap:11px; padding-bottom:22px; }
   .tl-when{ font-size:10px; }
   .tl-body h4{ font-size:14.6px; }
+  .tl-simple .tl-when{ white-space:normal; font-size:9.6px; }
+  .tl-simple .tl-item{ grid-template-columns:88px 18px 1fr; }
   .nav{ gap:0; }
   .nav a{ font-size:11.2px; padding:7px 7px; }
   .nav a .num{ display:none; }
@@ -823,6 +832,9 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .tl-body li{ margin-bottom:3px; }
   .tl-out{ margin-top:6px; }
   .tl-body h4{ font-size:11pt; }
+  .tl-simple .tl-item{ padding-bottom:11px; }
+  .tl-simple .tl-node::before{ bottom:-11px; }
+  .tl-simple .tl-body h4{ font-size:10.6pt; }
   /* 恢复三栏：打印宽度约 780px，会误触 940px 窄屏断点 */
   .road{ margin-top:26px; }
   .road-track{ grid-template-columns:repeat(3,1fr); }
