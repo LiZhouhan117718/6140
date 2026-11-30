@@ -274,12 +274,6 @@ h1{
   vertical-align:super; line-height:0; margin-left:1px; letter-spacing:.02em;
 }
 
-/* 01 末尾的数据带 */
-.metric-band{ margin-top:46px; }
-.metric-band .cap{ font-size:12.2px; color:var(--ink-2); letter-spacing:.02em; margin:0; }
-.metric-band .metrics{ margin-top:14px; }
-#m1 .metrics div{ padding:22px 24px 20px; }
-
 /* 01 右栏：引语在上，边界说明贴底 */
 #m1 .two-col{ align-items:stretch; }
 #m1 .two-col > div:last-child{ display:flex; flex-direction:column; }
@@ -822,6 +816,11 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .inst-r{ font-size:6.6pt; }
   .inst-r em{ font-size:6pt; margin-top:1px; }
   .metrics{ page-break-inside:avoid; break-inside:avoid; }
+  /* 01 打印单栏：引语与边界框紧接，避免边界框被推到下一页 */
+  #m1 .quote{ padding:10px 0; margin:0 0 10px; }
+  #m1 .two-col > div:last-child .note{ margin-top:0; break-inside:avoid; page-break-inside:avoid; }
+  /* 章节头不可拆分，避免中英文标题被拆到两页 */
+  .shead{ break-inside:avoid; page-break-inside:avoid; break-after:avoid; page-break-after:avoid; }
   .assess{ margin-top:16px; padding-top:11px; page-break-inside:avoid; break-inside:avoid; }
   .a-grid{ grid-template-columns:repeat(5,1fr) !important; }
   .a-lb{ gap:9px; }
@@ -845,8 +844,6 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .metrics .s{ font-size:7pt; }
   .creed .cr{ break-inside:avoid; page-break-inside:avoid; }
   .creed .cr b{ break-after:avoid; page-break-after:avoid; }
-  .metric-band{ margin-top:26px; }
-  .metric-band .metrics{ margin-top:10px; }
   .section{ padding:22px 0 0; page-break-inside:auto; }
   .section + .section{ border-top:0; }
   .shead{ margin-bottom:18px; page-break-after:avoid; }
