@@ -274,6 +274,21 @@ h1{
   vertical-align:super; line-height:0; margin-left:1px; letter-spacing:.02em;
 }
 
+/* 01 右栏：引语在上，边界说明贴底 */
+#m1 .two-col{ align-items:stretch; }
+#m1 .two-col > div:last-child{ display:flex; flex-direction:column; }
+#m1 .two-col > div:last-child .note{ margin-top:auto; }
+
+/* 三条工作哲学（01） */
+.creed{ margin:4px 0 0; }
+.creed .cr{ padding:13px 0; border-top:1px solid var(--line-2); }
+.creed .cr:last-child{ border-bottom:1px solid var(--line-2); }
+.creed .cr b{
+  display:block; font-family:var(--serif-cn); font-size:15.6px; font-weight:600;
+  color:var(--teal); letter-spacing:.02em; margin-bottom:4px; line-height:1.7;
+}
+.creed .cr p{ margin:0; font-size:14.6px; line-height:1.86; color:var(--ink-2); }
+
 .tags{ display:flex; flex-wrap:wrap; gap:7px; margin-top:16px; }
 .tag{
   font-size:11.5px; padding:4px 10px; border-radius:999px;
