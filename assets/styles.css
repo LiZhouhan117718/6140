@@ -530,6 +530,17 @@ ol.refs li::before{
 ol.refs li i{ font-family:var(--serif-en); }
 ol.refs a{ color:inherit; border-bottom:1px solid rgba(30,107,94,.16); transition:color .2s, border-color .2s; }
 ol.refs a:hover{ color:var(--teal-2); border-bottom-color:var(--teal-2); }
+ol.refs .ref-urls{
+  display:block; margin-top:5px; font-family:var(--mono);
+  font-size:10.6px; line-height:1.75; letter-spacing:.01em;
+}
+ol.refs .ref-url{
+  color:var(--teal-3); border-bottom:1px dotted rgba(79,145,132,.55);
+  word-break:break-all; text-decoration:none;
+}
+ol.refs .ref-url::before{ content:"↗ "; font-family:var(--sans-cn); }
+ol.refs .ref-url:hover{ color:var(--teal-2); border-bottom-color:var(--teal-2); }
+ol.refs .ref-sep{ color:var(--ink-3); margin:0 .55em; }
 
 /* ============================ footer ============================ */
 footer{ margin-top:96px; border-top:1px solid var(--line); background:linear-gradient(180deg,transparent,#F6F2EB); }
@@ -934,6 +945,7 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   /* references: tighter leading so the closing note stays on the same page */
   ol.refs li{ font-size:7.9pt; line-height:1.5; padding:5px 0 5px 28px; }
   ol.refs li::before{ top:5px; font-size:7.2pt; }
+  ol.refs .ref-urls{ display:none; }
   #m6 .note{ font-size:7.4pt; line-height:1.55; margin:10px 0 0 !important; padding:4px 0 0 9px; }
   #m6 .note + .note{ margin-top:9px !important; }
   footer{ margin-top:6px; break-inside:avoid; page-break-inside:avoid; }
