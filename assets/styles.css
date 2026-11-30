@@ -464,6 +464,22 @@ table.kpi .new{ color:var(--teal); font-weight:500; }
 .phase li{ position:relative; padding-left:15px; margin-bottom:7px; }
 .phase li::before{ content:""; position:absolute; left:0; top:11px; width:5px; height:1px; background:var(--ink-3); }
 
+/* career timeline */
+.tl{ margin:32px 0 28px; }
+.tl-item{ display:grid; grid-template-columns:116px 22px 1fr; column-gap:16px; padding-bottom:26px; }
+.tl-when{ font-family:var(--serif-en); font-size:11px; letter-spacing:.06em; line-height:1.65; color:var(--teal-2); text-align:right; padding-top:4px; }
+.tl-node{ position:relative; }
+.tl-node::before{ content:""; position:absolute; left:50%; top:0; bottom:-26px; width:1px; background:var(--line); margin-left:-.5px; }
+.tl-item:last-child{ padding-bottom:0; }
+.tl-item:last-child .tl-node::before{ bottom:auto; height:13px; }
+.tl-node::after{ content:""; position:absolute; left:50%; top:6px; width:9px; height:9px; margin-left:-5px; border-radius:50%; background:#fff; border:1.5px solid var(--teal-2); z-index:2; }
+.tl-body h4{ margin:0 0 9px; font-family:var(--serif-cn); font-size:16px; font-weight:600; color:var(--ink); }
+.tl-body ul{ margin:0; padding-left:0; list-style:none; font-size:13.6px; line-height:1.85; color:#2C3431; }
+.tl-body li{ position:relative; padding-left:15px; margin-bottom:5px; }
+.tl-body li::before{ content:""; position:absolute; left:0; top:11px; width:5px; height:1px; background:var(--ink-3); }
+.tl-out{ margin-top:9px; font-size:12.4px; color:var(--teal-2); }
+.tl-out b{ font-weight:600; }
+
 /* disclaimer / risk */
 .risk{
   border:1px solid var(--line); border-left:2px solid var(--clay);
@@ -721,6 +737,9 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .figbox{ padding:18px 14px; }
   .section{ padding:60px 0 8px; }
   .turn{ grid-template-columns:1fr; gap:8px; }
+  .tl-item{ grid-template-columns:74px 18px 1fr; column-gap:11px; padding-bottom:22px; }
+  .tl-when{ font-size:10px; }
+  .tl-body h4{ font-size:14.6px; }
   .nav{ gap:0; }
   .nav a{ font-size:11.2px; padding:7px 7px; }
   .nav a .num{ display:none; }
@@ -799,11 +818,15 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .section + .section{ border-top:0; }
   .shead{ margin-bottom:18px; page-break-after:avoid; }
   .prose h3{ page-break-after:avoid; }
-  .prose p, .turn p, .phase li, table.kpi td, table.ai td{ font-size:9.6pt; }
+  .prose p, .turn p, .phase li, .tl-body li, table.kpi td, table.ai td{ font-size:9.6pt; }
   .quote p{ font-size:12pt; }
   .figbox{ box-shadow:none; padding:10px; page-break-inside:avoid; }
   figure{ page-break-inside:avoid; margin:18px 0; }
-  .turn, .phase, .declare, .risk, .innov, .doc, .crit{ page-break-inside:avoid; }
+  .turn, .phase, .declare, .risk, .innov, .doc, .crit, .tl-item{ page-break-inside:avoid; }
+  .tl{ margin:18px 0 20px; }
+  #m5{ page-break-before:always; }
+  .tl-item{ padding-bottom:16px; }
+  .tl-body h4{ font-size:11pt; }
   /* 恢复三栏：打印宽度约 780px，会误触 940px 窄屏断点 */
   .road{ margin-top:26px; }
   .road-track{ grid-template-columns:repeat(3,1fr); }
