@@ -803,6 +803,7 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .figbox{ box-shadow:none; padding:10px; page-break-inside:avoid; }
   figure{ page-break-inside:avoid; margin:18px 0; }
   .turn, .phase, .declare, .risk, .innov, .doc, .crit{ page-break-inside:avoid; }
+  .prose p.keep{ page-break-inside:avoid; break-inside:avoid; }
   .innov li, .crit li{ font-size:9.4pt; }
   .doc{ padding:11px 15px 10px; }
   .doc dd{ font-size:9.2pt; line-height:1.62; }
