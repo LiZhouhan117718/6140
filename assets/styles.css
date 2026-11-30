@@ -824,20 +824,22 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .section{ padding:22px 0 0; page-break-inside:auto; }
   .section + .section{ border-top:0; }
   .shead{ margin-bottom:18px; page-break-after:avoid; }
-  .prose h3{ page-break-after:avoid; }
+  .prose h3, .prose h4{ page-break-after:avoid; break-after:avoid; }
   .prose p, .phase li, .tl-body li, table.kpi td{ font-size:9.6pt; }
+  #m4 .prose p{ margin-bottom:.46em; }
+  #m4 .prose h4{ margin-top:.9em; margin-bottom:.35em; }
   .quote p{ font-size:12pt; }
   .figbox{ box-shadow:none; padding:10px; page-break-inside:avoid; }
   figure{ page-break-inside:avoid; margin:18px 0; }
   .phase, .risk, .innov, .doc, .crit, .tl-item{ page-break-inside:avoid; }
   .tl{ margin:18px 0 20px; }
-  #m6{ page-break-before:always; }
+  #m6 .shead{ page-break-before:always; }
   .tl-item{ padding-bottom:12px; }
   .tl-body ul{ line-height:1.66; }
   .tl-body li{ margin-bottom:3px; }
   .tl-out{ margin-top:6px; }
   .tl-body h4{ font-size:11pt; }
-  .tl-simple .tl-item{ padding-bottom:11px; }
+  .tl-simple .tl-item{ padding-bottom:3px; }
   .tl-simple .tl-node::before{ bottom:-11px; }
   .tl-simple .tl-body h4{ font-size:10.6pt; }
   /* 恢复三栏：打印宽度约 780px，会误触 940px 窄屏断点 */
