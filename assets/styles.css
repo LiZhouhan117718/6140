@@ -241,6 +241,11 @@ h1 .thin{ display:block; font-weight:400; color:var(--ink); font-size:.56em; lin
   margin:44px 0 14px; padding-left:14px; border-left:2px solid var(--amber); line-height:1.6;
 }
 .prose h3:first-child{ margin-top:0; }
+.prose h4{
+  font-family:var(--serif-cn); font-size:15.8px; font-weight:600; color:var(--ink);
+  margin:26px 0 8px; line-height:1.7;
+}
+.prose h4 + p{ margin-top:0; }
 .prose p{ font-size:15.6px; color:#2C3431; }
 .prose .lead{ font-size:17px; line-height:1.95; color:#232B27; }
 .prose .lead::first-line{ letter-spacing:.02em; }
@@ -429,18 +434,7 @@ table.kpi .new{ color:var(--teal); font-weight:500; }
 }
 
 /* ============================ reflection ============================ */
-.turns{ display:grid; gap:0; margin:34px 0 10px; }
-.turn{
-  display:grid; grid-template-columns:64px 1fr; gap:24px; padding:26px 0;
-  border-top:1px solid var(--line-2);
-}
-.turn:last-child{ border-bottom:1px solid var(--line-2); }
-.turn .tno{ font-family:var(--serif-en); font-size:12px; letter-spacing:.14em; color:var(--amber); padding-top:5px; }
-.turn h4{ margin:0 0 8px; font-family:var(--serif-cn); font-size:16.5px; font-weight:600; color:var(--ink); }
-.turn p{ margin:0; font-size:14.6px; color:#2C3431; }
-.turn .shift{ font-size:11.5px; letter-spacing:.06em; color:var(--ink-3); margin-top:9px; }
-.turn .shift s{ color:var(--ink-3); text-decoration-color:rgba(131,139,133,.5); }
-.turn .shift b{ color:var(--teal-2); font-weight:600; }
+/* 4.1 改为分段散文，原 TURN 卡片样式已移除 */
 
 /* roadmap */
 .road{ margin-top:52px; }
@@ -736,7 +730,6 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .step::after{ display:none; }
   .figbox{ padding:18px 14px; }
   .section{ padding:60px 0 8px; }
-  .turn{ grid-template-columns:1fr; gap:8px; }
   .tl-item{ grid-template-columns:74px 18px 1fr; column-gap:11px; padding-bottom:22px; }
   .tl-when{ font-size:10px; }
   .tl-body h4{ font-size:14.6px; }
@@ -818,11 +811,11 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .section + .section{ border-top:0; }
   .shead{ margin-bottom:18px; page-break-after:avoid; }
   .prose h3{ page-break-after:avoid; }
-  .prose p, .turn p, .phase li, .tl-body li, table.kpi td, table.ai td{ font-size:9.6pt; }
+  .prose p, .phase li, .tl-body li, table.kpi td, table.ai td{ font-size:9.6pt; }
   .quote p{ font-size:12pt; }
   .figbox{ box-shadow:none; padding:10px; page-break-inside:avoid; }
   figure{ page-break-inside:avoid; margin:18px 0; }
-  .turn, .phase, .declare, .risk, .innov, .doc, .crit, .tl-item{ page-break-inside:avoid; }
+  .phase, .declare, .risk, .innov, .doc, .crit, .tl-item{ page-break-inside:avoid; }
   .tl{ margin:18px 0 20px; }
   #m5{ page-break-before:always; }
   .tl-item{ padding-bottom:16px; }
