@@ -176,7 +176,6 @@ h1{
   margin:0 0 22px;
   color:var(--teal);
 }
-h1 .thin{ display:block; font-weight:400; color:var(--ink); font-size:.56em; line-height:1.62; margin-top:16px; letter-spacing:.02em; }
 
 .lede{ font-size:16.5px; line-height:1.95; color:var(--ink-2); max-width:34em; }
 
