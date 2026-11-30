@@ -818,7 +818,9 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .phase, .declare, .risk, .innov, .doc, .crit, .tl-item{ page-break-inside:avoid; }
   .tl{ margin:18px 0 20px; }
   #m5{ page-break-before:always; }
-  .tl-item{ padding-bottom:16px; }
+  .tl-item{ padding-bottom:12px; }
+  .tl-body ul{ line-height:1.66; }
+  .tl-out{ margin-top:6px; }
   .tl-body h4{ font-size:11pt; }
   /* 恢复三栏：打印宽度约 780px，会误触 940px 窄屏断点 */
   .road{ margin-top:26px; }
