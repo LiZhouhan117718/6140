@@ -796,7 +796,7 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   @page{ size:A4; margin:16mm 15mm; }
   html,body{ background:#fff !important; }
   body::before, body::after{ display:none !important; }
-  body{ font-size:10.2pt; line-height:1.7; color:#111; }
+  body{ font-size:10.4pt; line-height:1.56; color:#111; }
   .topbar, .progress, .print-btn, .skip, .tooltip{ display:none !important; }
   .instbar{ padding:0 0 7px; border-bottom:1px solid #111; }
   .inst-l b{ font-size:8.6pt; letter-spacing:.14em; }
@@ -836,12 +836,12 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .section + .section{ border-top:0; }
   .shead{ margin-bottom:18px; page-break-after:avoid; }
   .prose h3, .prose h4{ page-break-after:avoid; break-after:avoid; }
-  .prose p, .phase li, .tl-body li, table.kpi td{ font-size:9.6pt; }
+  .prose p, .phase li, .tl-body li, table.kpi td{ font-size:10.2pt; line-height:1.55; }
   #m4 .prose p{ margin-bottom:.46em; }
   #m4 .prose h4{ margin-top:.9em; margin-bottom:.35em; }
   .quote p{ font-size:12pt; }
   .figbox{ box-shadow:none; padding:10px; page-break-inside:avoid; }
-  figure{ page-break-inside:avoid; margin:18px 0; }
+  figure{ page-break-inside:avoid; margin:14px 0; }
   .phase, .risk, .innov, .doc, .crit, .tl-item{ page-break-inside:avoid; }
   .tl{ margin:18px 0 20px; }
   #m6 .shead{ page-break-before:always; }
@@ -873,7 +873,7 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .reveal{ opacity:1 !important; transform:none !important; }
   .hero, .section{ page-break-before:auto; }
   .pcard{ box-shadow:none; }
-  .chart svg{ max-height:104mm; width:auto !important; margin:0 auto; }
+  .chart svg{ max-height:96mm; width:auto !important; margin:0 auto; }
   #petalChart svg{ max-height:106mm; }
   .metric-print{ margin-top:10px; }
 
@@ -920,7 +920,7 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .ev .ev-tag{ font-size:6.4pt; margin-top:7px; }
   .ev-foot{ font-size:7.4pt; margin-top:12px; padding-top:9px; }
 
-  table.cases{ font-size:7.6pt; line-height:1.55; page-break-inside:auto; }
+  table.cases{ font-size:8pt; line-height:1.58; page-break-inside:auto; }
   table.cases th{ font-size:6.4pt; padding:0 8px 6px 0; }
   table.cases td{ padding:9px 8px 9px 0; }
   table.cases tr{ page-break-inside:avoid; }
@@ -943,7 +943,7 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .imp .num .c{ font-size:5.8pt; margin-top:4px; line-height:1.4; }
 
   /* references: tighter leading so the closing note stays on the same page */
-  ol.refs li{ font-size:7.9pt; line-height:1.5; padding:5px 0 5px 28px; }
+  ol.refs li{ font-size:8.5pt; line-height:1.5; padding:5.5px 0 5.5px 30px; }
   ol.refs li::before{ top:5px; font-size:7.2pt; }
   ol.refs .ref-urls{ display:none; }
   #m6 .note{ font-size:7.4pt; line-height:1.55; margin:10px 0 0 !important; padding:4px 0 0 9px; }
