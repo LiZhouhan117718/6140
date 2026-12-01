@@ -178,7 +178,7 @@ h1{
   color:var(--teal);
 }
 
-.pdf-url{ display:none; }
+.pdf-id{ display:none; }
 
 .lede{ font-size:16.5px; line-height:1.95; color:var(--ink-2); max-width:34em; }
 
@@ -835,8 +835,11 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .metrics .t{ font-size:8.4pt; margin-top:6px; }
   .metrics .s{ font-size:7pt; }
   .hero{ position:relative; }
-  .pdf-url{ display:block; position:absolute; right:34px; top:1pt; margin:0; font-family:var(--sans-cn); font-size:7.6pt; letter-spacing:.06em; color:#5B6660; white-space:nowrap; }
-  .pdf-url a{ font-family:var(--mono); letter-spacing:0; color:#1E6B5E; border-bottom:.5px solid rgba(30,107,94,.5); text-decoration:none; }
+  .pdf-id{ display:block; position:absolute; right:34px; top:0; text-align:right; white-space:nowrap; }
+  .pdf-id .pid-name{ font-family:var(--serif-cn); font-size:10pt; color:#1A211E; letter-spacing:.06em; }
+  .pdf-id .pid-name span{ font-family:var(--sans-cn); font-size:8pt; color:#5B6660; letter-spacing:.04em; margin-left:12px; }
+  .pdf-id .pid-url{ margin:5px 0 0; font-family:var(--sans-cn); font-size:7.6pt; letter-spacing:.06em; color:#5B6660; }
+  .pdf-id .pid-url a{ font-family:var(--mono); font-size:9pt; letter-spacing:0; color:#1E6B5E; border-bottom:.6px solid rgba(30,107,94,.5); text-decoration:none; margin-left:4px; }
 
   .creed .cr{ break-inside:avoid; page-break-inside:avoid; }
   .creed .cr b{ break-after:avoid; page-break-after:avoid; }
