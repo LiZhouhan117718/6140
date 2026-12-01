@@ -824,9 +824,10 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .a-item em{ font-size:6.1pt; line-height:1.45; margin-top:2px; }
   .refs-meta{ font-size:7pt; margin-bottom:8px; padding-bottom:6px; }
   .endnav{ display:none !important; }
-  .hero{ padding-top:0; }
+  .hero{ padding-top:13pt; }
+  h1{ margin-bottom:4px; }
   .hero-grid{ grid-template-columns:1fr; gap:16px; }
-  .metrics{ margin-top:22px; }
+  .metrics{ margin-top:9px; }
   /* 打印时数据带保持三栏（780px 会触发窄屏单列） */
   .metrics{ grid-template-columns:repeat(3,1fr) !important; }
   .metrics div{ border-right:1px solid var(--line-2); border-bottom:0; padding:10px 12px; }
@@ -835,17 +836,21 @@ table.cases .ct{ display:inline-block; font-style:normal; font-size:9px; line-he
   .metrics .t{ font-size:8.4pt; margin-top:6px; }
   .metrics .s{ font-size:7pt; }
   .hero{ position:relative; }
-  .pdf-id{ display:block; position:absolute; right:34px; top:0; text-align:right; white-space:nowrap; }
-  .pdf-id .pid-name{ font-family:var(--serif-cn); font-size:10pt; color:#1A211E; letter-spacing:.06em; }
-  .pdf-id .pid-name span{ font-family:var(--sans-cn); font-size:8pt; color:#5B6660; letter-spacing:.04em; margin-left:12px; }
-  .pdf-id .pid-url{ margin:5px 0 0; font-family:var(--sans-cn); font-size:7.6pt; letter-spacing:.06em; color:#5B6660; }
-  .pdf-id .pid-url a{ font-family:var(--mono); font-size:9pt; letter-spacing:0; color:#1E6B5E; border-bottom:.6px solid rgba(30,107,94,.5); text-decoration:none; margin-left:4px; }
+  .pdf-id{ display:block; margin:5px 0 13px; }
+  .pdf-id .pid-name{ font-family:var(--serif-cn); font-size:10.5pt; color:#1A211E; letter-spacing:.08em; }
+  .pdf-id .pid-name span{ font-family:var(--sans-cn); font-size:8.4pt; color:#5B6660; letter-spacing:.04em; margin-left:14px; }
+  .pdf-id .pid-url{ margin:4px 0 0; font-family:var(--sans-cn); font-size:8pt; letter-spacing:.06em; color:#5B6660; }
+  .pdf-id .pid-url a{ font-family:var(--mono); font-size:9.6pt; letter-spacing:0; color:#1E6B5E; border-bottom:.6px solid rgba(30,107,94,.5); text-decoration:none; margin-left:4px; }
 
-  .creed .cr{ break-inside:avoid; page-break-inside:avoid; }
+  .creed{ margin-top:0; }
+  .creed .cr{ padding:6px 0; break-inside:avoid; page-break-inside:avoid; }
+  .creed .cr p{ line-height:1.68; }
   .creed .cr b{ break-after:avoid; page-break-after:avoid; }
   .section{ padding:22px 0 0; page-break-inside:auto; }
   .section + .section{ border-top:0; }
   .shead{ margin-bottom:18px; page-break-after:avoid; }
+  #m1 .prose h3{ margin:22px 0 9px; }
+  .lede{ line-height:1.78; }
   .prose h3, .prose h4{ page-break-after:avoid; break-after:avoid; }
   .prose p, .phase li, .tl-body li, table.kpi td{ font-size:10.2pt; line-height:1.55; }
   #m4 .prose p{ margin-bottom:.46em; }
