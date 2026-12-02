@@ -145,7 +145,7 @@
       </div>
     </div>
 
-    <div data-page-node-id="Ce8tfcWPafzJyR19fnFp6P" class="prose"><h3 data-page-node-id="bDERkkkHyAuH4D8zeuv68f">2.1　技术界定</h3><p data-page-node-id="x4wXsTkeJsIrb78Sok6B9T" class="countable">这项技术有明确的名字：大语言模型生成式翻译（LLM-based Generative Translation），下文简称“生成式翻译”。一句话定义是：把待译文本连同受众说明、术语表与风格要求一并交给大语言模型，由模型在整篇语境中生成一版或多版候选译文，再由人校验、取舍、定稿。三个要素缺一不可——指令交代“给谁看”，约束锁定“不许怎么译”，上下文决定“前后是否一致”；三者叠加，输出才从“句子”变成“文档”。</p><p data-page-node-id="U5cOgyRW9WVARPKILyVtUH" class="countable">它与上一代神经机器翻译（NMT）的差别不在“更准”，而在生成方式：NMT 为每个语对训练专用模型、逐句输出唯一译文，模型只负责挑最可能的词；生成式翻译没有为翻译专门训练的参数，借的是通用语言能力，靠提示与约束把“写作”导向“翻译”。代价随之而来：幻觉、术语漂移，以及过度归化——文化痕迹被抹得太干净，读起来顺，却不再像“那个地方说的话”。</p><p data-page-node-id="hkU3SVe68uaWJDXjQBHDCJ" class="countable">把这条路线拉长看，变化其实只落在最后一环。图 1 的四代里，前三代升级的都是引擎效率：规则写得更多、语料喂得更大、模型训得更深，译文越来越顺，但“什么算合格译文”始终由引擎内部的概率决定，人只在事后验收。第四代改变的是“谁定义译文合格”——标准被人写进指令与约束，机器一次给出多版候选，取舍由人来做。</p></div>
+    <div data-page-node-id="Ce8tfcWPafzJyR19fnFp6P" class="prose"><h3 data-page-node-id="bDERkkkHyAuH4D8zeuv68f">2.1　技术界定</h3><p data-page-node-id="x4wXsTkeJsIrb78Sok6B9T" class="countable">这项技术有明确的名字：大语言模型生成式翻译（LLM-based Generative Translation），下文简称“生成式翻译”。一句话定义是：把待译文本连同受众说明、术语表与风格要求一并交给大语言模型，由模型在整篇语境中生成一版或多版候选译文，再由人校验、取舍、定稿。</p><p data-page-node-id="U5cOgyRW9WVARPKILyVtUH" class="countable">它与上一代神经机器翻译（NMT）的差别不在“更准”，而在生成方式：NMT 为每个语对训练专用模型、逐句输出唯一译文，模型只负责挑最可能的词；生成式翻译没有为翻译专门训练的参数，借的是通用语言能力，靠提示与约束把“写作”导向“翻译”。代价随之而来：幻觉、术语漂移，以及过度归化——文化痕迹被抹得太干净，读起来顺，却不再像“那个地方说的话”。</p><p data-page-node-id="hkU3SVe68uaWJDXjQBHDCJ" class="countable">图 1 的四代里，前三代升级的都是引擎效率：规则写得更多、语料喂得更大、模型训得更深，译文越来越顺，但“什么算合格译文”始终由引擎内部的概率决定，人只在事后验收。第四代改变的是“谁定义译文合格”——标准被人写进指令与约束，机器一次给出多版候选，取舍由人来做。</p></div>
 
     <figure data-page-node-id="Qwww4zLDbYN7irBEOGQ6Kj" class="reveal">
       <div data-page-node-id="EBDf4btHpKfLa3EBd8GB09" class="figbox">
@@ -181,7 +181,7 @@
 
     <div data-page-node-id="a6AGqbi3cI0A2EK2iHnbsE" class="prose">
       <h3 data-page-node-id="gzjcKlVBabfDviByAAxcSO">2.2　工作流程：从“流水线”到“监督链”</h3>
-      <p data-page-node-id="RYVRCSy0s2qsweZdqqFxYp" class="countable">传统本地化是一条按字计酬的流水线：接单、术语比对、人工翻译、双语审校、排版、语言测试。AI 介入后流程并未消失，而是折叠成一条监督链：模型承担初稿与多语生成，人退到两端——一端决定“让模型做什么”，一端判断“它做得对不对、能不能用”。</p>
+      <p data-page-node-id="RYVRCSy0s2qsweZdqqFxYp" class="countable">AI 介入后流程并未消失，而是折叠成一条监督链：模型承担初稿与多语生成，人退到两端——一端决定“让模型做什么”，一端判断“它做得对不对、能不能用”。</p>
     </div>
 
     <figure data-page-node-id="m7pjiDt6GHYJaujOZTxYQo" class="reveal">
@@ -231,8 +231,8 @@
       <p data-page-node-id="FqwtoU5JzgoC9wKFYCcaGD" class="countable">从劳动过程的角度看，工作流改变之后，雇佣结构也跟着变。过去本地化以全职译员与固定外包为主；现在品牌保留少数能定标准、担责任的内部审校，把批量生产交给按件计酬的自由译者或平台微任务。风险因此沿合同链向下转移：越靠近执行端，越难获得术语上下文、判断时间和申诉渠道。</p>
 
       <h3 data-page-node-id="y77Pdv3SQJvS2WjQKlmVD3">2.3　技能图谱：内层不可替代，外层可以培训</h3>
-      <p data-page-node-id="lXwJwjhHElf2HWtNRhWaZE" class="countable">数字化技能与人性化技能，替换了过时的硬技能与软技能：前者回答“如何做”，后者回答“为什么做、为谁做”。落到本地化岗位，技能图谱分两层：外层是提示工程、术语库与 CAT 工具链、模型输出评估、数据素养；内层是跨文化语用判断、品牌语调把控、伦理敏感度，以及对“不可译”的诚实。外层可培训、终将被工具吸收；内层只能被经历、被信任。</p>
-      <p data-page-node-id="6lZay3CARlQsSA34xF5gP3" class="countable">这两层落到具体的人身上才有内容。图 3 是以我为例，套在这套结构里的坐标：外环三项是提示工程、术语与工具链、模型输出评估，内层三项是跨文化语用判断、品牌语调把控、伦理与风险识别；虚线是现状自评，实线是一年后的目标。两条线之间张得最开的是模型输出评估与提示工程，缺口全在数字化一侧；跨文化语用贴着内圈，因为那是长板，需要的是继续被经历，而不是被培训。</p>
+      <p data-page-node-id="lXwJwjhHElf2HWtNRhWaZE" class="countable">数字化技能与人性化技能，替换了过时的硬技能与软技能：前者回答“如何做”，后者回答“为什么做、为谁做”。落到本地化岗位，技能图谱分两层：外层是提示工程、术语库与 CAT 工具链、模型输出评估、数据素养；内层是跨文化语用判断、品牌语调把控、伦理敏感度，以及对“不可译”的诚实。</p>
+      <p data-page-node-id="6lZay3CARlQsSA34xF5gP3" class="countable">图 3 是以我为例，套在这套结构里的坐标：虚线是现状自评，实线是一年后的目标。两条线之间张得最开的是模型输出评估与提示工程，缺口全在数字化一侧；跨文化语用贴着内圈，因为那是长板，需要的是继续被经历，而不是被培训。</p>
     </div>
 
     <figure data-page-node-id="hyaUUldaj9pTs57kRhUHhH" class="reveal">
@@ -254,11 +254,11 @@
 
     <div data-page-node-id="eMjCHhChxUwAZvmBfmHkWh" class="prose">
       <h3 data-page-node-id="iNLkgYMwWvpTqEhGE0udCq">2.4　全球化与人口结构：难度不来自语言，而是文化</h3>
-      <p data-page-node-id="QbMQuzqewbV2Gl34T83TYU" class="countable">把镜头放到具体市场，差异就不在词典里：中东市场对宗教意象与性别呈现的禁忌，东南亚社媒里高度在地化的俚语与自嘲，日本商务语境中敬语层级与“拒绝”的委婉——机器译文往往“语法正确、语用失准”。</p>
-      <p data-page-node-id="kbA57m9YqBH6Gycem3jDpk" class="countable">人口结构放大了这种稀缺。主要生产国劳动力收缩，企业不得不以自动化维持产出、以出海寻找增量；老龄化又让资深审校集中退休，隐性知识断层——那些“这个梗在当地会冒犯人”的判断，往往从未写进术语库。Z 世代会用 AI 却缺少文化积累，资深员工有判断却戒备工具，这层张力正是团队最需设计、也最易被忽略处。</p>
+      <p data-page-node-id="QbMQuzqewbV2Gl34T83TYU" class="countable">把镜头放到具体市场，差异就不在词典里：中东市场对宗教意象与性别呈现的禁忌，日本商务语境中敬语层级与“拒绝”的委婉——机器译文往往“语法正确、语用失准”。</p>
+      <p data-page-node-id="kbA57m9YqBH6Gycem3jDpk" class="countable">人口结构放大了这种稀缺。主要生产国劳动力收缩，企业不得不以自动化维持产出、以出海寻找增量；老龄化又让资深审校集中退休，隐性知识断层——那些“这个梗在当地会冒犯人”的判断，往往从未写进术语库。</p>
 
       <h3 data-page-node-id="U20WL7EaVLBOgtEcDrb11h">2.5　案例：五个真实事件，五种影响路径</h3>
-      <p data-page-node-id="l0rvTWPDmspEvzsTN1gADU" class="countable">下面五个事件集中在 2024–2025 年，按它们与本地化的距离分两组读。前三件同处一条价值链：Kindle、WEBTOON、阿里国际站分属出版、平台内容与跨境交易。后两件落在链外：多邻国与 Klarna、加航都越出了本地化边界，作用不是证明部门内部发生了什么，而是说明同一项技术一旦外溢到组织叙事与客户服务，会以什么方式反噬——而部门的处境，往往正是由这些门外的事件决定的。</p>
+      <p data-page-node-id="l0rvTWPDmspEvzsTN1gADU" class="countable">下面五个事件集中在 2024–2025 年，按它们与本地化的距离分两组读。后两件落在链外：多邻国与 Klarna、加航都越出了本地化边界，作用不是证明部门内部发生了什么，而是说明同一项技术一旦外溢到组织叙事与客户服务，会以什么方式反噬。</p>
     </div>
 
     <div data-page-node-id="4Y92NH4Y1jOqi8DX80PUik" class="cases-wrap">
@@ -323,14 +323,14 @@
     <div data-page-node-id="FjiiifBVuza2P6PnDAwuWb" class="prose">
       <h3 data-page-node-id="Ttn9i1XGYkT1gwAnOIT6sX">2.6　对人，与社会：三层影响，三种速度</h3>
       <p data-page-node-id="oupFUclRavAaVYcV2F1wrn" class="countable">把案例收拢，影响不是一条“替代—失业”的直线，而是沿个人、组织、社会三层同时发生，速度却完全不同：个人最先受到影响，组织最晚承认这一变化，社会最慢显现后果。</p>
-      <p data-page-node-id="pspQtOvufCVxZIIkiNXJ2V" class="countable">① 个人：价格锚点消失，身份被重写。按字计酬的前提是“字”稀缺；当模型几秒给出初稿，客户付费的对象就从字数变成判断力，译员被推向两端——一端是低价的机器翻译后编辑，一端是高价的专家审校，中间层被抽空。代价是那种消耗：为一段自己没写过的文字负全责，却仍要在更短的周期里交付——责任上升，权限没有同步上升<span data-page-node-id="Bp7t9AGAL1L6h3BJ25xJUZ" class="ref-mark">[2]</span>。</p>
+      <p data-page-node-id="pspQtOvufCVxZIIkiNXJ2V" class="countable">① 个人：价格锚点消失，身份被重写。按字计酬的前提是“字”稀缺；当模型几秒给出初稿，客户付费的对象就从字数变成判断力，译员被推向两端。代价是那种消耗：为一段自己没写过的文字负全责，却仍要在更短的周期里交付——责任上升，权限没有同步上升<span data-page-node-id="Bp7t9AGAL1L6h3BJ25xJUZ" class="ref-mark">[2]</span>。</p>
       <p data-page-node-id="IKZVOD3efVvaor7zRkdDTQ" class="countable">② 组织：责任变重，知识变成资产。模型不为译文负责，责任最终落在采用它的组织身上——这看似加重负担，实则给了审校者新的谈判筹码：既然责任在企业，企业就必须为判断留出时间与权限。另一件悄悄发生的事是资产化——术语库、风格指南、提示模板第一次成为可折旧、可审计、可交接的资产。</p>
-      <p data-page-node-id="6jc7LzxB1fUeH2YlkfaROp" class="countable">③ 社会：语言的贫富分化。斯坦福的研究显示，主流模型处理斯瓦希里语、菲律宾语等低资源语言时，准确率比英语低 30%–50%，并更易复刻刻板印象<span data-page-node-id="xO7AuBjjHNGHXwhpUa8IYN" class="ref-mark">[9]</span>。更有研究报道表明，夏威夷语版本的某些页面，约 35% 的词语连母语者也无法理解<span data-page-node-id="fCiqsk6narrTzrV0Rakg9n" class="ref-mark">[10]</span>；这些低质文本又进入下一轮训练语料，形成“误译—学习—再误译”的循环。结论并不好听：这项技术并没有让语言更平等，它只是让“已被数字化的语言”变得更便宜。</p>
+      <p data-page-node-id="6jc7LzxB1fUeH2YlkfaROp" class="countable">③ 社会：语言的贫富分化。斯坦福的研究显示，主流模型处理斯瓦希里语、菲律宾语等低资源语言时，准确率比英语低 30%–50%<span data-page-node-id="xO7AuBjjHNGHXwhpUa8IYN" class="ref-mark">[9]</span>。更有研究报道表明，夏威夷语版本的某些页面，约 35% 的词语连母语者也无法理解<span data-page-node-id="fCiqsk6narrTzrV0Rakg9n" class="ref-mark">[10]</span>；这些低质文本又进入下一轮训练语料，形成“误译—学习—再误译”的循环。结论并不好听：这项技术并没有让语言更平等，它只是让“已被数字化的语言”变得更便宜。</p>
     </div>
 
     <div data-page-node-id="uW6rppuH9nY64rIN5ALxFl" class="prose">
-      <p data-page-node-id="JIL6GDo5aqQQKQfLerDNiz" class="countable">但另一面也要写。同一套能力正在做相反的事：中国网络文学借助大模型在 2023 年做到海外市场 30 亿元规模<span data-page-node-id="CtXxRLFwLpWYPEbz8FsFoq" class="ref-mark">[9]</span>；苗语、夏威夷语等语言的教材与语音合成尝试开始出现。所以真正的问题不是“技术好不好”，而是“谁出钱、谁参与、谁被咨询”。</p>
-      <p data-page-node-id="EHWdj4pENDLmcvrwIGPTHC" class="countable">生成式翻译带来的关键变化不在译文是否更流畅，而在翻译活动的组织方式被重新安排。因此，这一部分的结论不是“机器译得更好”，而是翻译的价值重心从“生产”转向“判断”：谁定义合格、谁承担后果、谁能让文化判断进入流程，才是这项技术真正改变的地方。</p>
+      <p data-page-node-id="JIL6GDo5aqQQKQfLerDNiz" class="countable">但另一面也要写。同一套能力正在做相反的事：中国网络文学借助大模型在 2023 年做到海外市场 30 亿元规模<span data-page-node-id="CtXxRLFwLpWYPEbz8FsFoq" class="ref-mark">[9]</span>。所以真正的问题不是“技术好不好”，而是“谁出钱、谁参与、谁被咨询”。</p>
+      <p data-page-node-id="EHWdj4pENDLmcvrwIGPTHC" class="countable">因此，这一部分的结论不是“机器译得更好”，而是翻译的价值重心从“生产”转向“判断”：谁定义合格、谁承担后果、谁能让文化判断进入流程，才是这项技术真正改变的地方。</p>
     </div>
   </div>
 </section>
@@ -348,14 +348,13 @@
     <div data-page-node-id="yEZPyK8ZLDDzpkhPtTible" class="prose">
       <h3 data-page-node-id="vm8ZnT0k12B01Ckt2zIFYm">3.1　设计问题：机器提速为什么变成人的持续紧张</h3>
       <p data-page-node-id="CMFiCxTRQTGsUCb73EwdoA" class="countable">目前，生成式翻译把"生产"压到几秒，却把"判断"留给人。但真正的福祉风险不在某一项任务变快，而在组织立即用更多任务填满节省下来的时间。生成越快，审校密度越高，交付周期越短——速度从机器转移到人，形成一种看不见的加压：人要对更多自己没写过的文字负责，却没有更多时间，也没有叫停的权力<span data-page-node-id="uDvInO3G9MUp03ZohRHZSU" class="ref-mark">[2]</span>。</p>
-      <p data-page-node-id="54Y14LJEFCchKm8nX4cNSj" class="countable">由此浮现三种结构性损耗：控制感下降，交付期限跟着生成速度不断提前；持续警觉，下班后仍要为"这条能不能发"保持待命；意义被压缩，文化判断从专业工作退化为发布前的快速检查。设计的目标因此不是让所有工作变慢，而是防止所有工作都被迫变快——给高后果判断保留独立的时间、空间与权限。</p>
+      <p data-page-node-id="54Y14LJEFCchKm8nX4cNSj" class="countable">由此浮现两种结构性损耗：控制感下降，交付期限跟着生成速度不断提前；持续警觉，下班后仍要为"这条能不能发"保持待命。设计的目标因此不是让所有工作变慢，而是防止所有工作都被迫变快——给高后果判断保留独立的时间、空间与权限。</p>
     </div>
 
     <div data-page-node-id="W6h3wVcrdZTjWtTW0tlErH" class="prose">
       <h3 data-page-node-id="LKRUVgDuBXDYiPBmYlQmxz">3.2　总体结构：快轨、慢轨与回流带</h3>
       <p data-page-node-id="VbPE4GoxFonFuFPHqSNUeh" class="countable">我据此把设计对象定为多语内容的生产与交付，并称之为"双速工作场所"，把现有任务按后果分成三条通道：快轨让机器处理可逆的低风险生产；慢轨让人处理不可逆的高后果判断；回流带让判断之后的人和任务都得到缓冲与复盘。核心主张一句话：生成速度可以由机器决定，交付速度应当由后果决定。</p>
-      <p data-page-node-id="A0iXy2cVoV00pcjyoMwJ3T" class="countable">方案不是先有平台再找用途，而是按设计思维从审校者的处境反推：先看他们在哪些环节被打断、在哪些环节被迫放行，再把问题定义为"判断密度与权限错配"，最后用通道与规则做原型，交给试点检验。</p>
-    </div>
+      </div>
 
     <figure data-page-node-id="BRiX3BQ6b8h8dG81iVInJZ" class="reveal">
       <div data-page-node-id="WP2pBsah17wE1uOQJ6FDV5" class="figbox">
@@ -367,16 +366,14 @@
     <div data-page-node-id="qREcdFnslX4UrB6zZWlnBi" class="prose">
       <h3 data-page-node-id="3pJUIUrKA79KasaYg8aEHP">3.3　核心机制：按后果分流，让判断有节奏</h3>
       <p data-page-node-id="uSGhO7dZEX6BOqpb6xf9Im" class="countable">任务进入工作场所时，不再先问"多少字、多久交"，而是先问三件事：影响谁、错了会怎样、需要什么判断。低后果、可逆的内容走快轨，由机器生产加抽查，按批量交付；高后果、可逆的内容走慢轨，由单人判断并可升级复核，先保证判断再确定交期；高后果、不可逆的内容进入慢轨加强级，由语言与文化双重复核，未经人类放行不得发布。</p>
-      <p data-page-node-id="tgS4qYLQ3GqDl90ERruWic" class="countable">支撑这套分流的是三条规则。第一，速度由后果与可逆性决定，不由机器能力决定；第二，慢轨不被快轨打断：高后果判断享有独立时段与静音判断区，文化守门人拥有暂停发布的权限，其绩效不按"拦截效率"考核。第三，判断之后必须回流：完成高强度判断后，员工不立即进入下一项高压任务，问题回到术语库、任务简报与交期设计，而不是只记在个人头上。</p>
-      <p data-page-node-id="0R6loBODD6GxMZvw07oqkD" class="countable">这套设计不只写在制度里，也落在空间与界面上。虚拟环境里，慢轨任务在日历里占一个不可被普通会议覆盖的"判断窗"，聊天工具显示"判断中，非紧急勿扰"，紧急升级走单独通道。回流带在排班上留出二十分钟低强度任务或休息，不依赖员工自己请假。</p>
-      <p data-page-node-id="V0tDbG5x5dLcLd3DZb7MCa" class="countable">以员工的一上午为例：第一批格式转换进入快轨，由机器批量完成；一份面向海外消费者的宣传文案进入慢轨，获得不受打断的判断时段；员工发现其中一处比喻在目标市场带有冒犯意味，可以正式暂停发布并发起文化复核。课程五维框架在这里不作设计来源，只作校验：自主性对应"可以暂停、升级或拒绝发布"，恢复对应"高判断密度之后的制度化缓冲"，关系对应"语言与文化两个角色共同处理分歧"，意义与成就对应"避免一次文化伤害被记为成果"，被重视感对应"判断贡献被署名与复盘承认"。这也是它与员工关怀的分界：关怀补的是事后的伤，双速改的是事前的节奏。</p>
-      <p data-page-node-id="D7bBUHC7tyTFkFXICDfAYG" class="countable">从心理健康角度看，这套设计要降低的不是一般意义上的压力，而是高判断密度带来的持续警觉与恢复不足。</p>
-    </div>
+      <p data-page-node-id="tgS4qYLQ3GqDl90ERruWic" class="countable">第一，速度由后果与可逆性决定，不由机器能力决定；第二，慢轨不被快轨打断：高后果判断享有独立时段与静音判断区，文化守门人拥有暂停发布的权限。第三，判断之后必须回流：完成高强度判断后，员工不立即进入下一项高压任务，问题回到术语库、任务简报与交期设计，而不是只记在个人头上。</p>
+      <p data-page-node-id="V0tDbG5x5dLcLd3DZb7MCa" class="countable">以员工的一上午为例：第一批格式转换进入快轨，由机器批量完成；一份面向海外消费者的宣传文案进入慢轨，获得不受打断的判断时段；员工发现其中一处比喻在目标市场带有冒犯意味，可以正式暂停发布并发起文化复核。课程五维框架在这里不作设计来源，只作校验：自主性对应"可以暂停、升级或拒绝发布"，恢复对应"高判断密度之后的制度化缓冲"，关系对应"语言与文化两个角色共同处理分歧"，意义与成就对应"避免一次文化伤害被记为成果"，被重视感对应"判断贡献被署名与复盘承认"。</p>
+      </div>
 
     <div data-page-node-id="AOzoLQjFQe57nHcZDUXaLF" class="prose">
       <h3 data-page-node-id="vZ3o2mxZeoSfJoXdGWqxKG">3.4　设计的批判性反思</h3>
-      <p data-page-node-id="ZGyS2fWtWIjSxPsfAIVo76" class="countable">OCAI 显示团队现状偏层级型与市场型，双速要求移向宗族型与活力型；Beckhard-Harris 的 D×V×F&gt;R 要求先有不满、有愿景、以试点降低阻力<span data-page-node-id="PDteDukCXxEcmaomHbXluC" class="ref-mark">[3][4]</span>。心理安全是前提——允许试错，人才敢对模型说"不"。</p>
-      <p data-page-node-id="bZ772ZVAHAGbDJh3OcorNl" class="countable">风险同样真实：分流过严则快轨空转、慢轨拥堵，过松则形同虚设；慢轨若成为无限加审的借口，会退化为审批官僚；回流带不进排班，就只能由员工自己消化。</p>
+      <p data-page-node-id="ZGyS2fWtWIjSxPsfAIVo76" class="countable">OCAI 显示团队现状偏层级型与市场型，双速要求移向宗族型与活力型；Beckhard-Harris 的 D×V×F&gt;R 要求先有不满、有愿景、以试点降低阻力<span data-page-node-id="PDteDukCXxEcmaomHbXluC" class="ref-mark">[3][4]</span>。</p>
+      <p data-page-node-id="bZ772ZVAHAGbDJh3OcorNl" class="countable">风险同样真实：分流过严则快轨空转、慢轨拥堵，过松则形同虚设；慢轨若成为无限加审的借口，会退化为审批官僚。</p>
       <p data-page-node-id="7G2q3byNkptr080ih3SH8W" class="countable">同时，谁有权定义"高后果"？若由管理者或客户单方决定，文化风险会被降级为"沟通问题"，故须可争议；慢轨若长期由资深者占据，快轨便成外包与新人的压力区，故资格要轮换、判断时间要计价；以福祉为名替员工定节奏，也可能剥夺自主，故应允许自愿进出。</p>
     </div>
 
@@ -395,23 +392,21 @@
 
     <div data-page-node-id="083oIeiZ32cNPvuyxUntT6" class="prose">
       <h3 data-page-node-id="S3fQYSzSl8Z1nWQm9yAU4A">4.1　学习心得与反思：四个层面的认知改观</h3>
-      <p data-page-node-id="9lLi5lv3vvLYs0871Gj4ez" class="countable">回头看本章的学习过程，真正改变我的不是新增了哪些知识点，而是四个层面的判断标准被重新校准：技术从“替代与否”转向“任务如何被重划”，劳动从“是否自由”转向“风险落在谁身上”，组织从“环境与福利”转向“制度与权限”，环境从“线性趋势”转向“结构性转折”。</p>
-
       <h4 data-page-node-id="kCk5XKvEraHDvcyaF09GBB">技术：从“替代与否”到“任务如何被重划”</h4>
-      <p data-page-node-id="yr2xJR4XjOMbD5JLiHzPDh" class="countable">此前我接受的是一种二分法：新技术要么替代某个职业，要么只是提高效率的辅助工具，判断落点始终是“这个岗位还在不在”。在学习过课程后结论就变了：可复述、可校验的表达生产最容易被压缩，语境判断、责任归属与关系维护最难被压缩。这也解释了“效率提升”与“岗位收缩”为什么能同时成立——被替换的是任务，被重构的是分工。</p>
+      <p data-page-node-id="yr2xJR4XjOMbD5JLiHzPDh" class="countable">此前我接受的是一种二分法：新技术要么替代某个职业，要么只是提高效率的辅助工具，判断落点始终是“这个岗位还在不在”。在学习过课程后结论就变了：可复述、可校验的表达生产最容易被压缩，语境判断、责任归属与关系维护最难被压缩。</p>
 
       <h4 data-page-node-id="ZFmkOr12P3nQeVdPTLuNjw">劳动：从“是否自由”到“风险落在谁身上”</h4>
       <p data-page-node-id="bG9Ou88HxDlREOvyAGUYYH" class="countable">我原先用“是否坐班”衡量一份工作自由与否，把灵活就业想象成一种更轻的雇佣关系。看清平台化用工的几种形态之后，现在我认为这个标准站不住了：同样叫灵活，有的形态单价高、技能可累积、有议价空间，有的形态单价低、高度可替代、几乎不产出职业资历。</p>
 
       <h4 data-page-node-id="JjIwklZkGAZWHGfcGq3KY0">组织：从“环境与福利”到“制度与权限”</h4>
-      <p data-page-node-id="hHPRqZVfRWur6fkf1yobdY" class="countable">我原以为员工福祉主要靠环境与福利：空间舒适、活动丰富、待遇不差。把福祉拆成免于伤害、连接与归属、工作与生活的和谐、被重视、成长机会五个维度之后<span data-page-node-id="0XlGzZcyOsDLHNwknVkEJt" class="ref-mark">[2]</span>，顺序就变了：这些维度大多由制度决定，而不是由装修决定。真正消耗人的往往不是椅子，而是不可预期的排班、随时被打断的专注，以及没有渠道可说的委屈。这让我对“好的工作场所”多了一条判断：体验层面的改善如果不动权限与规则，就只是把问题挪到了看不见的地方。</p>
+      <p data-page-node-id="hHPRqZVfRWur6fkf1yobdY" class="countable">我原以为员工福祉主要靠环境与福利：空间舒适、活动丰富、待遇不差。把福祉拆成免于伤害、连接与归属、工作与生活的和谐、被重视、成长机会五个维度之后<span data-page-node-id="0XlGzZcyOsDLHNwknVkEJt" class="ref-mark">[2]</span>，顺序就变了：这些维度大多由制度决定，而不是由装修决定。这让我对“好的工作场所”多了一条判断：体验层面的改善如果不动权限与规则，就只是把问题挪到了看不见的地方。</p>
 
       <h4 data-page-node-id="rDapw6Tcv680S5Fu73Ce3Q">环境：从“线性趋势”到“结构性转折”</h4>
-      <p data-page-node-id="ZOLbqG3c9vddsv5bEkNc3Y" class="countable">此前我把全球化与人口变化当成两条平缓的背景线：前者一路加深，后者缓慢演变，个人只要顺着大势选方向。把三波全球化的历史纵览与当前转折放在一起看，每一波都由技术、制度与人口共同推动，也都在制造下一轮反弹。如今它正在重构：产业链回流与近岸布局、区域贸易板块成形，老龄化在一端造成劳动力短缺并推动自动化，另一端青年人口膨胀却岗位不足。环境因此不是背景板，而是直接改写岗位地理分布与技能需求的力量。</p>
+      <p data-page-node-id="ZOLbqG3c9vddsv5bEkNc3Y" class="countable">此前我把全球化与人口变化当成两条平缓的背景线：前者一路加深，后者缓慢演变，个人只要顺着大势选方向。把三波全球化的历史纵览与当前转折放在一起看，每一波都由技术、制度与人口共同推动，也都在制造下一轮反弹。环境因此不是背景板，而是直接改写岗位地理分布与技能需求的力量。</p>
     </div>
 
     <div data-page-node-id="gih0yij4UEp0GGZpWIcY0x" class="prose">
-      <p data-page-node-id="u8AThNkvCAt4tFXfJhDSxS" class="countable">围绕技术、劳动、组织、环境四个层面展开：技术关注任务如何被重划，而非简单替代；劳动关注平台化用工中风险由谁承担、能力能否累积；组织关注员工福祉背后的制度与权限，而非仅环境福利；环境关注全球化与人口变化带来的结构性转折，而非线性趋势。同时，我在学习过后发现，组织一层我曾以为“站到需要担责的位置”就是答案，后来才发现责任与权限并不同步；技术深度仍不足以动手实现等。<span data-page-node-id="PNyxOiAuMavXbptOW0lhTf" class="ref-mark">[12]</span></p>
+      <p data-page-node-id="u8AThNkvCAt4tFXfJhDSxS" class="countable">同时，我在学习过后发现，组织一层我曾以为“站到需要担责的位置”就是答案，后来才发现责任与权限并不同步；技术深度仍不足以动手实现等。<span data-page-node-id="PNyxOiAuMavXbptOW0lhTf" class="ref-mark">[12]</span></p>
     </div>
 
     <div data-page-node-id="HaJwx5Qrz6XEZmDIH4DSDG" class="prose">
@@ -454,10 +449,8 @@
     </div>
 
     <div data-page-node-id="gC8xAFbIMdbjMCfN1xvzKy" class="prose">
-      <p data-page-node-id="Q5ka1ICbJVElkQjSoPgOVZ" class="countable">毕业前这半年，与其多修几门课，不如把课程里反复用到的几种看法各用一次。看一项新技术，先分清哪些活会被工具接走、哪些判断仍得由人来做；看一份工作，不只看薪水和名气，还看出了问题时风险落在谁身上、能力能不能攒下来；看一个团队，不只看氛围好不好，还看它说的和实际奖励的是不是一回事。</p>
-      <p data-page-node-id="oGInssDTdZa5urAPBDCeGf" class="countable">工作第一年，最现实的是站稳：把交代的事做对，同时弄清三件事——我的成果由谁验收、哪些环节我可以说不、拿不准的时候该找谁。接下来半年，要从“会做”走到“能教”：把摸索出的做法写下来——哪些内容不能直接照搬、哪些必须由人再看一遍、一次判断要花多少时间。带一个新人是最快的检验：对方按我的方法也能做到及格以上，这套东西才算成立。最后半年，要为不确定做准备。课程里关于就业形态和全球化的讨论都指向同一件事：稳定的岗位会变少，风险更多落到个人身上。所以我会留一条副线——一份兼职、一个远程合作，或一项能带走的技能——这不算加分项，而是我对“能力该为谁所用”的回答。</p>
-      <p data-page-node-id="5AjAaAdNGXnFfBI3hqf4Ym" class="countable"></p>
-      
+      <p data-page-node-id="Q5ka1ICbJVElkQjSoPgOVZ" class="countable">看一项新技术，先分清哪些活会被工具接走、哪些判断仍得由人来做；看一份工作，不只看薪水和名气，还看出了问题时风险落在谁身上、能力能不能攒下来；看一个团队，不只看氛围好不好，还看它说的和实际奖励的是不是一回事。</p>
+      <p data-page-node-id="oGInssDTdZa5urAPBDCeGf" class="countable">工作第一年，最现实的是站稳：把交代的事做对，同时弄清三件事——我的成果由谁验收、哪些环节我可以说不、拿不准的时候该找谁。接下来半年，要从“会做”走到“能教”：把摸索出的做法写下来——哪些内容不能直接照搬、哪些必须由人再看一遍、一次判断要花多少时间。最后半年，要为不确定做准备。课程里关于就业形态和全球化的讨论都指向同一件事：稳定的岗位会变少，风险更多落到个人身上。所以我会留一条副线——一份兼职、一个远程合作，或一项能带走的技能——这不算加分项，而是我对“能力该为谁所用”的回答。</p>
       <p data-page-node-id="qtVWvw76jqRBG2pZFFg4PF" class="countable">这些安排的共同点是不赌一个岗位，而是攒一组能带走的能力：把复杂的事讲清楚、在不同文化之间做判断、在压力下仍愿意负责，效率不该以把风险转嫁给最没有议价能力的人为代价。</p>
     </div>
   </div>
